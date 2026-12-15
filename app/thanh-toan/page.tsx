@@ -13,11 +13,13 @@ import {
   Tag,
 } from 'lucide-react'
 import SiteShell from '@/components/site-shell'
+import PaymentProofUploader from '@/components/payment-proof-uploader'
 import { formatVND } from '@/lib/data'
 import { useStore } from '@/lib/store'
 import { sounds } from '@/lib/sound'
 
 interface CompletedOrder {
+  id: string
   code: string
   customerName: string
   phone: string
@@ -138,6 +140,7 @@ export default function CheckoutPage() {
         if (soundEnabled) sounds.playSuccess()
         clearCart()
         setCompletedOrder({
+          id: data.order.id,
           code: data.order.code,
           customerName: name,
           phone,
@@ -264,6 +267,14 @@ export default function CheckoutPage() {
                 </div>
               </div>
             )}
+
+            {/* Upload Payment Proof Receipt */}
+            <div className="max-w-md mx-auto">
+              <PaymentProofUploader
+                orderId={completedOrder.id}
+                orderCode={completedOrder.code}
+              />
+            </div>
 
             <div className="flex flex-wrap justify-center gap-3">
               <Link

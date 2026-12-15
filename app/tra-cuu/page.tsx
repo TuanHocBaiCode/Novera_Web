@@ -16,6 +16,7 @@ import {
   XCircle,
 } from 'lucide-react'
 import SiteShell from '@/components/site-shell'
+import PaymentProofUploader from '@/components/payment-proof-uploader'
 import { formatVND } from '@/lib/data'
 import type {
   BookingRecord,
@@ -349,6 +350,24 @@ function LookupContent() {
                     )}
                   </div>
                 )}
+                {/* Payment Proof Receipt (view or upload) */}
+                {!isCancelled &&
+                  (ord.paymentMethod === 'vietqr' || ord.paymentProofUrl) && (
+                    <PaymentProofUploader
+                      orderId={ord.id}
+                      orderCode={ord.code}
+                      initialUrl={ord.paymentProofUrl}
+                      onUploaded={(url) =>
+                        setOrders((prev) =>
+                          prev.map((item) =>
+                            item.id === ord.id
+                              ? { ...item, paymentProofUrl: url }
+                              : item
+                          )
+                        )
+                      }
+                    />
+                  )}
               </div>
             )
           })}

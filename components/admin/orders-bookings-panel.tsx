@@ -173,6 +173,36 @@ export function OrdersPanel({
                         Tiền cọc cần kiểm tra: {formatVND(ord.depositAmount)}
                       </div>
                     )}
+                    {ord.paymentProofUrl && (
+                      <div className="pt-2 border-t border-border/70 flex items-center gap-3">
+                        <a
+                          href={ord.paymentProofUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="h-16 w-14 rounded-xl overflow-hidden border border-primary/50 bg-white shrink-0"
+                          title="Bấm xem ảnh bill chuyển khoản rõ nét"
+                        >
+                          <img
+                            src={ord.paymentProofUrl}
+                            alt="Bill thanh toán"
+                            className="w-full h-full object-cover"
+                          />
+                        </a>
+                        <div className="space-y-0.5">
+                          <div className="font-semibold text-emerald-700">
+                            Khách đã gửi ảnh thanh toán
+                          </div>
+                          <a
+                            href={ord.paymentProofUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-primary underline"
+                          >
+                            Mở xem ảnh đầy đủ
+                          </a>
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>

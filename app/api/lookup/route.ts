@@ -66,6 +66,8 @@ export async function GET(request: Request) {
       total: o.total,
       depositAmount: o.depositAmount,
       status: o.status,
+      paymentProofUrl: o.paymentProofUrl,
+      paymentProofUploadedAt: o.paymentProofUploadedAt,
     }))
 
   const matchedBookings = allBookings

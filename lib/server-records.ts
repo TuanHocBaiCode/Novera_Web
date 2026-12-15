@@ -49,6 +49,8 @@ export interface OrderRecord {
   depositAmount: number
   status: OrderStatus
   adminNote?: string
+  paymentProofUrl?: string
+  paymentProofUploadedAt?: string
 }
 
 export type BookingStatus = 'moi' | 'da_xac_nhan' | 'hoan_tat' | 'huy'
