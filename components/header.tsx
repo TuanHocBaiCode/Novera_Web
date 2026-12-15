@@ -5,12 +5,14 @@ import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 import {
   Heart,
+  LogOut,
   Menu,
   Palette,
   Phone,
   ShieldCheck,
   ShoppingBag,
   Sparkles,
+  User,
   Volume2,
   VolumeX,
   X,
@@ -39,6 +41,8 @@ export default function Header() {
   const {
     siteContent,
     isAdmin,
+    currentUser,
+    logout,
     theme,
     setTheme,
     soundEnabled,
@@ -70,22 +74,73 @@ export default function Header() {
               </strong>
             </span>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
             <a
               href={hotlineHref}
-              className="hidden sm:inline-flex items-center gap-1.5 hover:text-[#F5DC9F] transition-colors font-medium"
+              className="hidden md:inline-flex items-center gap-1.5 hover:text-[#F5DC9F] transition-colors font-medium"
             >
               <Phone className="h-3 w-3" />
               <span>Hotline: {brand.hotline}</span>
             </a>
-            <Link
-              href={isAdmin ? '/admin' : '/admin/dang-nhap'}
-              className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/12 hover:bg-white/22 text-[#F5DC9F] hover:text-white transition-colors font-semibold"
-              title={isAdmin ? 'Mở trang quản trị' : 'Đăng nhập'}
-            >
-              <ShieldCheck className="h-3 w-3" />
-              <span>{isAdmin ? 'Quản trị' : 'Đăng nhập'}</span>
-            </Link>
+
+            {isAdmin ? (
+              <div className="inline-flex items-center gap-2">
+                <Link
+                  href="/admin"
+                  className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/14 hover:bg-white/24 text-[#F5DC9F] hover:text-white transition-colors font-semibold"
+                >
+                  <ShieldCheck className="h-3 w-3" />
+                  <span>Quản trị</span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => logout()}
+                  className="inline-flex items-center gap-1 text-white/80 hover:text-white transition-colors cursor-pointer"
+                  title="Đăng xuất"
+                >
+                  <LogOut className="h-3 w-3" />
+                  <span className="hidden sm:inline">Thoát</span>
+                </button>
+              </div>
+            ) : currentUser ? (
+              <div className="inline-flex items-center gap-2.5">
+                <Link
+                  href={`/tra-cuu?q=${encodeURIComponent(currentUser.phone)}`}
+                  className="inline-flex items-center gap-1 text-[#F5DC9F] hover:text-white transition-colors font-semibold"
+                  title="Xem đơn hàng của bạn"
+                >
+                  <User className="h-3 w-3" />
+                  <span className="max-w-[120px] truncate">
+                    {currentUser.fullName}
+                  </span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => logout()}
+                  className="inline-flex items-center gap-1 text-white/80 hover:text-white transition-colors cursor-pointer"
+                  title="Đăng xuất"
+                >
+                  <LogOut className="h-3 w-3" />
+                  <span className="hidden sm:inline">Đăng xuất</span>
+                </button>
+              </div>
+            ) : (
+              <div className="inline-flex items-center gap-2">
+                <Link
+                  href="/dang-nhap"
+                  className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/12 hover:bg-white/22 text-[#F5DC9F] hover:text-white transition-colors font-semibold"
+                >
+                  <User className="h-3 w-3" />
+                  <span>Đăng nhập</span>
+                </Link>
+                <Link
+                  href="/dang-ky"
+                  className="hidden sm:inline-flex items-center text-white/85 hover:text-[#F5DC9F] transition-colors font-medium"
+                >
+                  Đăng ký
+                </Link>
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -274,13 +329,64 @@ export default function Header() {
                 {link.label}
               </Link>
             ))}
-            <Link
-              href={isAdmin ? '/admin' : '/admin/dang-nhap'}
-              onClick={() => setMobileOpen(false)}
-              className="block py-2.5 px-3 rounded-xl text-sm font-semibold text-burgundy hover:bg-secondary"
-            >
-              {isAdmin ? 'Bảng điều khiển Quản trị' : 'Đăng nhập'}
-            </Link>
+            {isAdmin ? (
+              <div className="flex items-center justify-between gap-2 pt-1">
+                <Link
+                  href="/admin"
+                  onClick={() => setMobileOpen(false)}
+                  className="block py-2 px-3 rounded-xl text-sm font-semibold text-burgundy hover:bg-secondary"
+                >
+                  Bảng điều khiển Quản trị
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => {
+                    logout()
+                    setMobileOpen(false)
+                  }}
+                  className="py-2 px-3 rounded-xl text-xs font-semibold text-muted-foreground hover:text-burgundy"
+                >
+                  Đăng xuất
+                </button>
+              </div>
+            ) : currentUser ? (
+              <div className="flex items-center justify-between gap-2 pt-1 border-t border-border/60">
+                <Link
+                  href={`/tra-cuu?q=${encodeURIComponent(currentUser.phone)}`}
+                  onClick={() => setMobileOpen(false)}
+                  className="py-2 px-3 text-sm font-semibold text-primary truncate"
+                >
+                  Xin chào, {currentUser.fullName}
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => {
+                    logout()
+                    setMobileOpen(false)
+                  }}
+                  className="py-2 px-3 text-xs font-semibold text-burgundy shrink-0"
+                >
+                  Đăng xuất
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 gap-2 pt-1">
+                <Link
+                  href="/dang-nhap"
+                  onClick={() => setMobileOpen(false)}
+                  className="py-2.5 px-3 rounded-xl border border-primary/40 text-center text-xs font-semibold text-primary"
+                >
+                  Đăng nhập
+                </Link>
+                <Link
+                  href="/dang-ky"
+                  onClick={() => setMobileOpen(false)}
+                  className="py-2.5 px-3 rounded-xl bg-secondary text-center text-xs font-semibold text-foreground"
+                >
+                  Đăng ký
+                </Link>
+              </div>
+            )}
             <div className="pt-2 border-t border-border/70 flex flex-wrap items-center justify-between gap-2 sm:hidden">
               <div className="flex items-center gap-1.5">
                 {THEMES.map((t) => (

@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   Building2,
   Calendar,
@@ -31,13 +31,20 @@ interface CompletedOrder {
 }
 
 export default function CheckoutPage() {
-  const { siteContent, cart, clearCart, soundEnabled } = useStore()
+  const { siteContent, currentUser, cart, clearCart, soundEnabled } = useStore()
   const { brand } = siteContent
 
   const hasRentalItems = cart.some((item) => item.mode === 'rent')
 
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
+
+  useEffect(() => {
+    if (currentUser) {
+      setName((prev) => prev || currentUser.fullName)
+      setPhone((prev) => prev || currentUser.phone)
+    }
+  }, [currentUser])
   const [address, setAddress] = useState('')
   const [rentalStartDate, setRentalStartDate] = useState('')
   const [rentalEndDate, setRentalEndDate] = useState('')

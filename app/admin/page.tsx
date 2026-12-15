@@ -73,8 +73,8 @@ export default function AdminDashboardPage() {
       try {
         const authRes = await fetch('/api/auth/me', { cache: 'no-store' })
         const authData = await authRes.json()
-        if (!authData.authenticated) {
-          router.replace('/admin/dang-nhap')
+        if (!authData.authenticated || authData.role !== 'admin') {
+          router.replace('/dang-nhap')
           return
         }
         setAuthorized(true)
@@ -149,7 +149,7 @@ export default function AdminDashboardPage() {
   const handleLogout = async () => {
     await fetch('/api/auth/logout', { method: 'POST' })
     await refreshAuth()
-    router.push('/admin/dang-nhap')
+    router.push('/dang-nhap')
   }
 
   const handleUpdateAccount = async (e: React.FormEvent) => {

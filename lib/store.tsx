@@ -24,13 +24,22 @@ export interface CartItem {
   quantity: number
 }
 
+export interface CustomerUser {
+  id: string
+  fullName: string
+  phone: string
+  email: string
+}
+
 interface StoreContextValue {
   siteContent: SiteContent
   setSiteContent: (content: SiteContent) => void
   refreshContent: () => Promise<void>
   isAdmin: boolean
   adminUser: string | null
+  currentUser: CustomerUser | null
   refreshAuth: () => Promise<void>
+  logout: () => Promise<void>
   theme: BrightTheme
   setTheme: (t: BrightTheme) => void
   soundEnabled: boolean
@@ -66,6 +75,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     useState<SiteContent>(DEFAULT_SITE_CONTENT)
   const [isAdmin, setIsAdmin] = useState(false)
   const [adminUser, setAdminUser] = useState<string | null>(null)
+  const [currentUser, setCurrentUser] = useState<CustomerUser | null>(null)
 
   const [theme, setThemeState] = useState<BrightTheme>('pearl')
   const [soundEnabled, setSoundEnabledState] = useState(false)
@@ -94,12 +104,34 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       const res = await fetch('/api/auth/me', { cache: 'no-store' })
       if (res.ok) {
         const data = await res.json()
-        setIsAdmin(Boolean(data.authenticated))
-        setAdminUser(data.username || null)
+        if (data.authenticated && data.role === 'admin') {
+          setIsAdmin(true)
+          setAdminUser(data.username || 'admin')
+          setCurrentUser(null)
+        } else if (data.authenticated && data.role === 'user' && data.user) {
+          setIsAdmin(false)
+          setAdminUser(null)
+          setCurrentUser(data.user)
+        } else {
+          setIsAdmin(false)
+          setAdminUser(null)
+          setCurrentUser(null)
+        }
       }
     } catch {
       setIsAdmin(false)
       setAdminUser(null)
+      setCurrentUser(null)
+    }
+  }, [])
+
+  const logout = useCallback(async () => {
+    try {
+      await fetch('/api/auth/logout', { method: 'POST' })
+    } finally {
+      setIsAdmin(false)
+      setAdminUser(null)
+      setCurrentUser(null)
     }
   }, [])
 
@@ -236,7 +268,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         refreshContent,
         isAdmin,
         adminUser,
+        currentUser,
         refreshAuth,
+        logout,
         theme,
         setTheme,
         soundEnabled,

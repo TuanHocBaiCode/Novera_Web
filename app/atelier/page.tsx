@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Calendar, CheckCircle2, Loader2, Phone, Ruler, Sparkles } from 'lucide-react'
 import SiteShell from '@/components/site-shell'
 import AtelierMannequin, {
@@ -11,7 +11,7 @@ import { useStore } from '@/lib/store'
 import { sounds } from '@/lib/sound'
 
 export default function AtelierPage() {
-  const { siteContent, soundEnabled } = useStore()
+  const { siteContent, currentUser, soundEnabled } = useStore()
   const { brand, categories } = siteContent
   const hotlineHref = `tel:${brand.hotline.replace(/[^0-9+]/g, '')}`
 
@@ -23,6 +23,13 @@ export default function AtelierPage() {
   })
   const [fullName, setFullName] = useState('')
   const [phone, setPhone] = useState('')
+
+  useEffect(() => {
+    if (currentUser) {
+      setFullName((prev) => prev || currentUser.fullName)
+      setPhone((prev) => prev || currentUser.phone)
+    }
+  }, [currentUser])
   const [serviceType, setServiceType] = useState('May đo riêng')
   const [category, setCategory] = useState(categories[0]?.name || 'Áo Cưới')
   const [date, setDate] = useState('')
