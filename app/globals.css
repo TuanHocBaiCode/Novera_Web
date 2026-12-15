@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-burgundy: var(--burgundy);
+  --color-burgundy-foreground: var(--burgundy-foreground);
+  --color-border: var(--border);
+  --font-sans: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Cormorant Garamond', ui-serif, Georgia, serif;
+}
+
+/* Default Bright Theme: Ngọc Trai Vàng (Pearl Gold - NOVERA Signature) */
+:root,
+html.theme-pearl {
+  --background: #FAF6F0;
+  --foreground: #231B16;
+  --card: #FFFFFF;
+  --card-foreground: #231B16;
+  --secondary: #F3EBE0;
+  --secondary-foreground: #2D231C;
+  --muted: #EFE7DC;
+  --muted-foreground: #6E6259;
+  --primary: #B68942;
+  --primary-foreground: #FFFFFF;
+  --accent: #9A7032;
+  --accent-foreground: #FFFFFF;
+  --burgundy: #7A1824;
+  --burgundy-foreground: #FFFDF9;
+  --border: #E7DDD0;
+}
+
+/* Bright Theme 2: Trắng Tinh Khôi (Pure Ivory - Editorial Minimal) */
+html.theme-ivory {
+  --background: #FFFFFF;
+  --foreground: #18181B;
+  --card: #FAF9F7;
+  --card-foreground: #18181B;
+  --secondary: #F4F2EE;
+  --secondary-foreground: #27272A;
+  --muted: #F1EFEA;
+  --muted-foreground: #66635E;
+  --primary: #A68348;
+  --primary-foreground: #FFFFFF;
+  --accent: #8A6934;
+  --accent-foreground: #FFFFFF;
+  --burgundy: #7D1E2B;
+  --burgundy-foreground: #FFFFFF;
+  --border: #E8E4DC;
+}
+
+/* Bright Theme 3: Hồng Phấn Sương (Rose Silk - Soft Bridal Glow) */
+html.theme-rose {
+  --background: #FDF8F7;
+  --foreground: #261C1C;
+  --card: #FFFFFF;
+  --card-foreground: #261C1C;
+  --secondary: #F8ECEA;
+  --secondary-foreground: #332424;
+  --muted: #F5E6E3;
+  --muted-foreground: #745F5F;
+  --primary: #B5726B;
+  --primary-foreground: #FFFFFF;
+  --accent: #965750;
+  --accent-foreground: #FFFFFF;
+  --burgundy: #6F1D2C;
+  --burgundy-foreground: #FFFDFD;
+  --border: #EEDBD8;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes scanner {
+  0% {
+    top: 0%;
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.7;
+  }
+  100% {
+    top: 100%;
+    opacity: 0.2;
+  }
+}
+
+.animate-scanner {
+  animation: scanner 4s ease-in-out infinite;
+}
+
+.glass-light {
+  background: color-mix(in srgb, var(--card) 82%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}

@@ -1,0 +1,303 @@
+'use client'
+
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { useState } from 'react'
+import {
+  Heart,
+  Menu,
+  Palette,
+  Phone,
+  ShieldCheck,
+  ShoppingBag,
+  Sparkles,
+  Volume2,
+  VolumeX,
+  X,
+} from 'lucide-react'
+import { BrightTheme, useStore } from '@/lib/store'
+import { sounds } from '@/lib/sound'
+
+const NAV_LINKS = [
+  { href: '/', label: 'Trang chủ' },
+  { href: '/san-pham', label: 'Sản phẩm' },
+  { href: '/atelier', label: 'Atelier May đo' },
+  { href: '/dich-vu', label: 'Makeup & Studio' },
+  { href: '/bo-suu-tap', label: 'Lookbook' },
+  { href: '/tra-cuu', label: 'Tra cứu đơn' },
+  { href: '/gioi-thieu', label: 'Về NOVERA' },
+]
+
+const THEMES: { id: BrightTheme; label: string; swatch: string }[] = [
+  { id: 'pearl', label: 'Ngọc Trai Vàng', swatch: '#FAF6F0' },
+  { id: 'ivory', label: 'Trắng Tinh Khôi', swatch: '#FFFFFF' },
+  { id: 'rose', label: 'Hồng Phấn Sương', swatch: '#FDF0EE' },
+]
+
+export default function Header() {
+  const pathname = usePathname()
+  const {
+    siteContent,
+    isAdmin,
+    theme,
+    setTheme,
+    soundEnabled,
+    setSoundEnabled,
+    cart,
+    wishlist,
+    setCartOpen,
+    setWishlistOpen,
+    setOracleOpen,
+  } = useStore()
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const [themeOpen, setThemeOpen] = useState(false)
+
+  const { brand } = siteContent
+  const hotlineHref = `tel:${brand.hotline.replace(/[^0-9+]/g, '')}`
+  const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0)
+
+  return (
+    <header className="sticky top-0 z-40 w-full">
+      {/* Top Luxury Promo Strip */}
+      <div className="bg-burgundy text-burgundy-foreground text-[11px] tracking-[0.16em] uppercase">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 font-medium">
+            <Sparkles className="h-3.5 w-3.5 text-[#E8C98A]" />
+            <span>
+              {brand.servicesText} •{' '}
+              <strong className="text-[#F5DC9F] font-semibold">
+                {brand.promoText}
+              </strong>{' '}
+              khi đặt lịch sớm
+            </span>
+          </div>
+          <div className="flex items-center gap-4">
+            <a
+              href={hotlineHref}
+              className="hidden sm:inline-flex items-center gap-1.5 hover:text-[#F5DC9F] transition-colors font-medium"
+            >
+              <Phone className="h-3 w-3" />
+              <span>Hotline: {brand.hotline}</span>
+            </a>
+            {isAdmin && (
+              <Link
+                href="/admin"
+                className="inline-flex items-center gap-1 text-[#F5DC9F] hover:text-white transition-colors font-semibold"
+                title="Mở trang quản trị"
+              >
+                <ShieldCheck className="h-3.5 w-3.5" />
+                <span>Quản trị</span>
+              </Link>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Main Glass Navigation */}
+      <div className="glass-light border-b border-border/80 shadow-[0_4px_24px_rgba(35,27,22,0.04)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+          {/* Brand Logo */}
+          <Link
+            href="/"
+            onClick={() => soundEnabled && sounds.playClick()}
+            className="flex items-center gap-3 group shrink-0"
+          >
+            <div className="h-10 w-10 rounded-full border border-primary/50 bg-gradient-to-br from-[#FFFDF9] to-secondary flex items-center justify-center shadow-sm group-hover:border-primary transition-colors">
+              <span className="font-serif text-xl font-bold text-primary tracking-tight">
+                {brand.name.slice(0, 1)}
+              </span>
+            </div>
+            <div className="leading-tight">
+              <div className="font-serif text-2xl font-semibold tracking-[0.22em] text-foreground">
+                {brand.name}
+              </div>
+              <div className="text-[9px] tracking-[0.3em] uppercase text-primary font-medium">
+                {brand.tagline}
+              </div>
+            </div>
+          </Link>
+
+          {/* Desktop Nav */}
+          <nav className="hidden lg:flex items-center gap-7">
+            {NAV_LINKS.map((link) => {
+              const active =
+                link.href === '/'
+                  ? pathname === '/'
+                  : pathname.startsWith(link.href)
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => soundEnabled && sounds.playClick()}
+                  className={`text-xs uppercase tracking-[0.16em] transition-colors relative py-1 ${
+                    active
+                      ? 'text-primary font-semibold'
+                      : 'text-foreground/80 hover:text-primary'
+                  }`}
+                >
+                  {link.label}
+                  {active && (
+                    <span className="absolute inset-x-0 -bottom-0.5 h-[1.5px] bg-primary rounded-full" />
+                  )}
+                </Link>
+              )
+            })}
+          </nav>
+
+          {/* Utility Controls */}
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                if (soundEnabled) sounds.playClick()
+                setOracleOpen(true)
+              }}
+              className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-primary/40 bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground text-[11px] font-medium tracking-wider uppercase transition-all cursor-pointer"
+              title="Tư vấn phong cách"
+            >
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>Tư vấn AI</span>
+            </button>
+
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setThemeOpen((v) => !v)}
+                className="h-9 w-9 rounded-full border border-border bg-card hover:border-primary/60 flex items-center justify-center text-foreground/80 hover:text-primary transition-colors cursor-pointer"
+                title="Đổi sắc độ nền sáng"
+                aria-label="Đổi sắc độ nền sáng"
+              >
+                <Palette className="h-4 w-4" />
+              </button>
+              {themeOpen && (
+                <div className="absolute right-0 mt-2 w-48 rounded-2xl border border-border bg-card shadow-xl p-2 z-50">
+                  <div className="px-2.5 py-1.5 text-[10px] uppercase tracking-widest text-muted-foreground font-semibold">
+                    Sắc độ tươi sáng
+                  </div>
+                  {THEMES.map((t) => (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => {
+                        setTheme(t.id)
+                        setThemeOpen(false)
+                      }}
+                      className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
+                        theme === t.id
+                          ? 'bg-secondary text-primary font-semibold'
+                          : 'hover:bg-secondary/60 text-foreground/80'
+                      }`}
+                    >
+                      <span
+                        className="h-4 w-4 rounded-full border border-primary/40 shrink-0"
+                        style={{ backgroundColor: t.swatch }}
+                      />
+                      <span>{t.label}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setSoundEnabled(!soundEnabled)}
+              className={`h-9 w-9 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
+                soundEnabled
+                  ? 'border-primary bg-primary/10 text-primary'
+                  : 'border-border bg-card text-foreground/70 hover:text-primary'
+              }`}
+              title={soundEnabled ? 'Tắt âm thanh tương tác' : 'Bật âm thanh nhẹ'}
+              aria-label="Âm thanh tương tác"
+            >
+              {soundEnabled ? (
+                <Volume2 className="h-4 w-4" />
+              ) : (
+                <VolumeX className="h-4 w-4" />
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                if (soundEnabled) sounds.playClick()
+                setWishlistOpen(true)
+              }}
+              className="relative h-9 w-9 rounded-full border border-border bg-card hover:border-primary/60 flex items-center justify-center text-foreground/80 hover:text-burgundy transition-colors cursor-pointer"
+              aria-label="Danh sách yêu thích"
+            >
+              <Heart className="h-4 w-4" />
+              {wishlist.length > 0 && (
+                <span className="absolute -top-1 -right-1 h-4 min-w-4 px-1 rounded-full bg-burgundy text-burgundy-foreground text-[10px] font-bold flex items-center justify-center">
+                  {wishlist.length}
+                </span>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                if (soundEnabled) sounds.playClick()
+                setCartOpen(true)
+              }}
+              className="relative h-9 px-3 rounded-full border border-primary/50 bg-card hover:bg-primary hover:text-primary-foreground text-foreground flex items-center gap-1.5 transition-colors cursor-pointer"
+              aria-label="Giỏ hàng"
+            >
+              <ShoppingBag className="h-4 w-4" />
+              <span className="text-xs font-semibold">{cartCount}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen((v) => !v)}
+              className="lg:hidden h-9 w-9 rounded-full border border-border bg-card flex items-center justify-center text-foreground cursor-pointer"
+              aria-label="Mở menu"
+            >
+              {mobileOpen ? (
+                <X className="h-4 w-4" />
+              ) : (
+                <Menu className="h-4 w-4" />
+              )}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Nav Drawer */}
+        {mobileOpen && (
+          <div className="lg:hidden border-t border-border bg-card px-4 py-4 space-y-2">
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileOpen(false)}
+                className="block py-2.5 px-3 rounded-xl text-sm font-medium text-foreground/90 hover:bg-secondary hover:text-primary transition-colors"
+              >
+                {link.label}
+              </Link>
+            ))}
+            {isAdmin && (
+              <Link
+                href="/admin"
+                onClick={() => setMobileOpen(false)}
+                className="block py-2.5 px-3 rounded-xl text-sm font-semibold text-burgundy hover:bg-secondary"
+              >
+                Bảng điều khiển Quản trị
+              </Link>
+            )}
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false)
+                setOracleOpen(true)
+              }}
+              className="w-full mt-2 py-2.5 px-4 rounded-full bg-primary text-primary-foreground text-xs uppercase tracking-widest font-semibold flex items-center justify-center gap-2"
+            >
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>Tư vấn chọn trang phục</span>
+            </button>
+          </div>
+        )}
+      </div>
+    </header>
+  )
+}
