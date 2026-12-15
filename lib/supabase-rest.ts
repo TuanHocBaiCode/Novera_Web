@@ -14,9 +14,12 @@ function getConfig() {
 
 function baseHeaders(extra?: Record<string, string>): Record<string, string> {
   const { key } = getConfig()
+  // Supabase's new sb_secret_ keys are NOT JWTs and must ONLY be passed in `apikey`,
+  // whereas legacy service_role JWTs (eyJ...) also use `Authorization: Bearer`.
+  const isLegacyJwt = key.startsWith('eyJ')
   return {
     apikey: key,
-    Authorization: `Bearer ${key}`,
+    ...(isLegacyJwt ? { Authorization: `Bearer ${key}` } : {}),
     ...extra,
   }
 }

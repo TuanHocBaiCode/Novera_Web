@@ -31,13 +31,18 @@ export async function POST(request: Request) {
     response.cookies.set(SESSION_COOKIE, token, {
       httpOnly: true,
       sameSite: 'lax',
+      secure: process.env.NODE_ENV === 'production',
       path: '/',
       maxAge: 60 * 60 * 24 * 7, // 7 days
     })
     return response
-  } catch {
+  } catch (err) {
+    console.error('[NOVERA Auth Login Error]', err)
     return NextResponse.json(
-      { error: 'Không thể xử lý đăng nhập.' },
+      {
+        error:
+          'Không thể kết nối cơ sở dữ liệu khi đăng nhập. Hãy kiểm tra đã chạy schema.sql trên Supabase và biến môi trường SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY.',
+      },
       { status: 500 }
     )
   }
