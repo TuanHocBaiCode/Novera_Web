@@ -59,16 +59,15 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 w-full">
       {/* Top Luxury Promo Strip */}
-      <div className="bg-burgundy text-burgundy-foreground text-[11px] tracking-[0.16em] uppercase">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 font-medium">
-            <Sparkles className="h-3.5 w-3.5 text-[#E8C98A]" />
+      <div className="bg-burgundy text-burgundy-foreground text-[10px] sm:text-[11px] tracking-[0.08em] sm:tracking-[0.16em] uppercase">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-center sm:justify-between gap-2 text-center sm:text-left">
+          <div className="flex items-center justify-center gap-1.5 font-medium">
+            <Sparkles className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-[#E8C98A] shrink-0" />
             <span>
               {brand.servicesText} •{' '}
               <strong className="text-[#F5DC9F] font-semibold">
                 {brand.promoText}
-              </strong>{' '}
-              khi đặt lịch sớm
+              </strong>
             </span>
           </div>
           <div className="flex items-center gap-4">
@@ -95,23 +94,23 @@ export default function Header() {
 
       {/* Main Glass Navigation */}
       <div className="glass-light border-b border-border/80 shadow-[0_4px_24px_rgba(35,27,22,0.04)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
           {/* Brand Logo */}
           <Link
             href="/"
             onClick={() => soundEnabled && sounds.playClick()}
-            className="flex items-center gap-3 group shrink-0"
+            className="flex items-center gap-2 sm:gap-3 group shrink-0 min-w-0"
           >
-            <div className="h-10 w-10 rounded-full border border-primary/50 bg-gradient-to-br from-[#FFFDF9] to-secondary flex items-center justify-center shadow-sm group-hover:border-primary transition-colors">
-              <span className="font-serif text-xl font-bold text-primary tracking-tight">
+            <div className="h-8 w-8 sm:h-10 sm:w-10 rounded-full border border-primary/50 bg-gradient-to-br from-[#FFFDF9] to-secondary flex items-center justify-center shadow-sm group-hover:border-primary transition-colors shrink-0">
+              <span className="font-serif text-base sm:text-xl font-bold text-primary tracking-tight">
                 {brand.name.slice(0, 1)}
               </span>
             </div>
-            <div className="leading-tight">
-              <div className="font-serif text-2xl font-semibold tracking-[0.22em] text-foreground">
+            <div className="leading-tight min-w-0">
+              <div className="font-serif text-lg sm:text-2xl font-semibold tracking-[0.16em] sm:tracking-[0.22em] text-foreground truncate">
                 {brand.name}
               </div>
-              <div className="text-[9px] tracking-[0.3em] uppercase text-primary font-medium">
+              <div className="text-[8px] sm:text-[9px] tracking-[0.2em] sm:tracking-[0.3em] uppercase text-primary font-medium truncate">
                 {brand.tagline}
               </div>
             </div>
@@ -159,7 +158,7 @@ export default function Header() {
               <span>Tư vấn AI</span>
             </button>
 
-            <div className="relative">
+            <div className="relative hidden sm:block">
               <button
                 type="button"
                 onClick={() => setThemeOpen((v) => !v)}
@@ -202,7 +201,7 @@ export default function Header() {
             <button
               type="button"
               onClick={() => setSoundEnabled(!soundEnabled)}
-              className={`h-9 w-9 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
+              className={`hidden sm:flex h-9 w-9 rounded-full border items-center justify-center transition-colors cursor-pointer ${
                 soundEnabled
                   ? 'border-primary bg-primary/10 text-primary'
                   : 'border-border bg-card text-foreground/70 hover:text-primary'
@@ -284,6 +283,40 @@ export default function Header() {
                 Bảng điều khiển Quản trị
               </Link>
             )}
+            <div className="pt-2 border-t border-border/70 flex flex-wrap items-center justify-between gap-2 sm:hidden">
+              <div className="flex items-center gap-1.5">
+                {THEMES.map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => setTheme(t.id)}
+                    className={`px-2.5 py-1.5 rounded-full text-[11px] border flex items-center gap-1.5 ${
+                      theme === t.id
+                        ? 'border-primary bg-secondary font-semibold text-primary'
+                        : 'border-border text-foreground/80'
+                    }`}
+                  >
+                    <span
+                      className="h-3 w-3 rounded-full border border-primary/40"
+                      style={{ backgroundColor: t.swatch }}
+                    />
+                    <span>{t.label.split(' ')[0]}</span>
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={() => setSoundEnabled(!soundEnabled)}
+                className="px-3 py-1.5 rounded-full border border-border text-[11px] flex items-center gap-1.5"
+              >
+                {soundEnabled ? (
+                  <Volume2 className="h-3.5 w-3.5 text-primary" />
+                ) : (
+                  <VolumeX className="h-3.5 w-3.5" />
+                )}
+                <span>{soundEnabled ? 'Âm: Bật' : 'Âm: Tắt'}</span>
+              </button>
+            </div>
             <button
               type="button"
               onClick={() => {

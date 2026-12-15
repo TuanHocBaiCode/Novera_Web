@@ -80,12 +80,15 @@ html.theme-rose {
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 @keyframes marquee {

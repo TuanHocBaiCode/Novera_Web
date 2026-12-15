@@ -76,9 +76,9 @@ export default function HomePage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-20 grid lg:grid-cols-12 gap-10 items-center relative">
             {/* Left Editorial Copy */}
             <div className="lg:col-span-6 space-y-6">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-card border border-primary/35 shadow-xs text-[11px] uppercase tracking-[0.2em] text-primary font-semibold">
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>{current.eyebrow}</span>
+              <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-card border border-primary/35 shadow-xs text-[10px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.2em] text-primary font-semibold max-w-full">
+                <Sparkles className="h-3.5 w-3.5 shrink-0" />
+                <span className="leading-snug">{current.eyebrow}</span>
               </div>
 
               <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-foreground leading-[1.12] tracking-tight">
@@ -172,7 +172,7 @@ export default function HomePage() {
                   />
                 </div>
 
-                <div className="absolute -bottom-5 -left-4 sm:-left-8 rounded-2xl bg-card/95 backdrop-blur-md border border-primary/35 p-4 shadow-xl max-w-[230px]">
+                <div className="absolute -bottom-5 left-3 sm:-left-6 rounded-2xl bg-card/95 backdrop-blur-md border border-primary/35 p-3.5 sm:p-4 shadow-xl max-w-[220px] sm:max-w-[230px]">
                   <div className="text-[10px] uppercase tracking-[0.2em] text-burgundy font-bold">
                     Ưu đãi đặc quyền
                   </div>
