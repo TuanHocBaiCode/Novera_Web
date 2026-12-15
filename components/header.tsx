@@ -78,16 +78,14 @@ export default function Header() {
               <Phone className="h-3 w-3" />
               <span>Hotline: {brand.hotline}</span>
             </a>
-            {isAdmin && (
-              <Link
-                href="/admin"
-                className="inline-flex items-center gap-1 text-[#F5DC9F] hover:text-white transition-colors font-semibold"
-                title="Mở trang quản trị"
-              >
-                <ShieldCheck className="h-3.5 w-3.5" />
-                <span>Quản trị</span>
-              </Link>
-            )}
+            <Link
+              href={isAdmin ? '/admin' : '/admin/dang-nhap'}
+              className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/12 hover:bg-white/22 text-[#F5DC9F] hover:text-white transition-colors font-semibold"
+              title={isAdmin ? 'Mở trang quản trị' : 'Đăng nhập'}
+            >
+              <ShieldCheck className="h-3 w-3" />
+              <span>{isAdmin ? 'Quản trị' : 'Đăng nhập'}</span>
+            </Link>
           </div>
         </div>
       </div>
@@ -276,15 +274,13 @@ export default function Header() {
                 {link.label}
               </Link>
             ))}
-            {isAdmin && (
-              <Link
-                href="/admin"
-                onClick={() => setMobileOpen(false)}
-                className="block py-2.5 px-3 rounded-xl text-sm font-semibold text-burgundy hover:bg-secondary"
-              >
-                Bảng điều khiển Quản trị
-              </Link>
-            )}
+            <Link
+              href={isAdmin ? '/admin' : '/admin/dang-nhap'}
+              onClick={() => setMobileOpen(false)}
+              className="block py-2.5 px-3 rounded-xl text-sm font-semibold text-burgundy hover:bg-secondary"
+            >
+              {isAdmin ? 'Bảng điều khiển Quản trị' : 'Đăng nhập'}
+            </Link>
             <div className="pt-2 border-t border-border/70 flex flex-wrap items-center justify-between gap-2 sm:hidden">
               <div className="flex items-center gap-1.5">
                 {THEMES.map((t) => (
