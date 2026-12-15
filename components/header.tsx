@@ -118,7 +118,7 @@ export default function Header() {
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-7">
+          <nav className="hidden xl:flex items-center gap-5 2xl:gap-7">
             {NAV_LINKS.map((link) => {
               const active =
                 link.href === '/'
@@ -129,7 +129,7 @@ export default function Header() {
                   key={link.href}
                   href={link.href}
                   onClick={() => soundEnabled && sounds.playClick()}
-                  className={`text-xs uppercase tracking-[0.16em] transition-colors relative py-1 ${
+                  className={`whitespace-nowrap text-[11px] uppercase tracking-[0.12em] transition-colors relative py-1 ${
                     active
                       ? 'text-primary font-semibold'
                       : 'text-foreground/80 hover:text-primary'
@@ -145,17 +145,17 @@ export default function Header() {
           </nav>
 
           {/* Utility Controls */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={() => {
                 if (soundEnabled) sounds.playClick()
                 setOracleOpen(true)
               }}
-              className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-primary/40 bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground text-[11px] font-medium tracking-wider uppercase transition-all cursor-pointer"
+              className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-primary/40 bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground text-[11px] font-medium tracking-wider uppercase transition-all cursor-pointer whitespace-nowrap shrink-0"
               title="Tư vấn phong cách"
             >
-              <Sparkles className="h-3.5 w-3.5" />
+              <Sparkles className="h-3.5 w-3.5 shrink-0" />
               <span>Tư vấn AI</span>
             </button>
 
@@ -250,7 +250,7 @@ export default function Header() {
             <button
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
-              className="lg:hidden h-9 w-9 rounded-full border border-border bg-card flex items-center justify-center text-foreground cursor-pointer"
+              className="xl:hidden h-9 w-9 rounded-full border border-border bg-card flex items-center justify-center text-foreground cursor-pointer"
               aria-label="Mở menu"
             >
               {mobileOpen ? (
@@ -264,7 +264,7 @@ export default function Header() {
 
         {/* Mobile Nav Drawer */}
         {mobileOpen && (
-          <div className="lg:hidden border-t border-border bg-card px-4 py-4 space-y-2">
+          <div className="xl:hidden border-t border-border bg-card px-4 py-4 space-y-2">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
