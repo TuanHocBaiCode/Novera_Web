@@ -101,10 +101,12 @@ export default function Header() {
             onClick={() => soundEnabled && sounds.playClick()}
             className="flex items-center gap-2 sm:gap-3 group shrink-0 min-w-0"
           >
-            <div className="h-8 w-8 sm:h-10 sm:w-10 rounded-full border border-primary/50 bg-gradient-to-br from-[#FFFDF9] to-secondary flex items-center justify-center shadow-sm group-hover:border-primary transition-colors shrink-0">
-              <span className="font-serif text-base sm:text-xl font-bold text-primary tracking-tight">
-                {brand.name.slice(0, 1)}
-              </span>
+            <div className="h-9 w-9 sm:h-11 sm:w-11 rounded-full overflow-hidden border border-primary/60 bg-[#1B1612] flex items-center justify-center shadow-sm group-hover:border-primary transition-colors shrink-0">
+              <img
+                src="/images/novera-logo.jpg"
+                alt={brand.name}
+                className="w-full h-full object-cover scale-110"
+              />
             </div>
             <div className="leading-tight min-w-0">
               <div className="font-serif text-lg sm:text-2xl font-semibold tracking-[0.16em] sm:tracking-[0.22em] text-foreground truncate">

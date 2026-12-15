@@ -6,6 +6,17 @@ export const metadata: Metadata = {
   title: 'NOVERA — Designer Fashion | May • Bán • Cho Thuê',
   description:
     'NOVERA Designer Fashion — Chuyên nhận May, Bán, Cho Thuê Vest, Áo cưới, Áo dài, Đồ thiết kế, Đồ thổ cẩm cùng dịch vụ Makeup, Concept, Ngoại cảnh tại 282 Tôn Đức Thắng, phường Bắc Gia Nghĩa, Lâm Đồng.',
+  icons: {
+    icon: '/images/novera-logo.jpg',
+    shortcut: '/images/novera-logo.jpg',
+    apple: '/images/novera-logo.jpg',
+  },
+  openGraph: {
+    title: 'NOVERA — Designer Fashion | May • Bán • Cho Thuê',
+    description:
+      'Chuyên nhận May, Bán, Cho Thuê Vest, Áo cưới, Áo dài, Đồ thiết kế, Đồ thổ cẩm & Makeup, Concept, Ngoại cảnh.',
+    images: ['/images/novera-logo.jpg'],
+  },
 }
 
 export default function RootLayout({
