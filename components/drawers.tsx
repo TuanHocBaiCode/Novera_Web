@@ -36,8 +36,7 @@ export default function Drawers() {
     soundEnabled,
   } = useStore()
 
-  const { products, promoCodes } = siteContent
-  const activePromos = promoCodes.filter((p) => p.active)
+  const { products } = siteContent
 
   const [step, setStep] = useState(1)
   const [occasion, setOccasion] = useState<string>('')
@@ -197,15 +196,10 @@ export default function Drawers() {
                     {formatVND(cartTotal)}
                   </span>
                 </div>
-                {activePromos.length > 0 && (
-                  <p className="text-[11px] text-burgundy">
-                    * Nhập mã{' '}
-                    <strong>
-                      {activePromos.map((p) => p.code).join(' / ')}
-                    </strong>{' '}
-                    ở bước thanh toán để nhận ưu đãi.
-                  </p>
-                )}
+                <p className="text-[11px] text-burgundy">
+                  * Bạn có mã khuyến mãi từ {siteContent.brand.name}? Hãy nhập
+                  ở bước thanh toán để nhận ưu đãi.
+                </p>
                 <Link
                   href="/thanh-toan"
                   onClick={() => setCartOpen(false)}

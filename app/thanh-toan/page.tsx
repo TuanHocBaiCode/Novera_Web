@@ -30,8 +30,7 @@ interface CompletedOrder {
 
 export default function CheckoutPage() {
   const { siteContent, cart, clearCart, soundEnabled } = useStore()
-  const { brand, promoCodes } = siteContent
-  const activePromos = promoCodes.filter((p) => p.active)
+  const { brand } = siteContent
 
   const hasRentalItems = cart.some((item) => item.mode === 'rent')
 
@@ -66,20 +65,34 @@ export default function CheckoutPage() {
   const depositPercent = brand.depositPercent || 30
   const depositAmount = Math.round((total * depositPercent) / 100)
 
-  const handleApplyPromo = () => {
+  const [checkingPromo, setCheckingPromo] = useState(false)
+
+  const handleApplyPromo = async () => {
     const code = promoInput.trim().toUpperCase()
-    const match = activePromos.find((p) => p.code.toUpperCase() === code)
-    if (match) {
-      setAppliedPromo({ code: match.code, percent: match.percent })
-      setPromoError('')
-      if (soundEnabled) sounds.playSuccess()
-    } else {
-      setAppliedPromo(null)
-      setPromoError(
-        `Mã chưa hợp lệ hoặc đã tạm khóa. Mã đang hoạt động: ${activePromos
-          .map((p) => p.code)
-          .join(', ')}`
-      )
+    if (!code) return
+    setCheckingPromo(true)
+    setPromoError('')
+    try {
+      const res = await fetch('/api/promo/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code }),
+      })
+      const data = await res.json()
+      if (!res.ok) {
+        setAppliedPromo(null)
+        setPromoError(
+          data.error || 'Mã khuyến mãi không hợp lệ hoặc đã hết hạn.'
+        )
+      } else {
+        setAppliedPromo({ code: data.code, percent: data.percent })
+        setPromoError('')
+        if (soundEnabled) sounds.playSuccess()
+      }
+    } catch {
+      setPromoError('Không thể kiểm tra mã. Vui lòng thử lại.')
+    } finally {
+      setCheckingPromo(false)
     }
   }
 
@@ -479,18 +492,16 @@ export default function CheckoutPage() {
                   <input
                     value={promoInput}
                     onChange={(e) => setPromoInput(e.target.value)}
-                    placeholder={
-                      activePromos.map((p) => p.code).join(' / ') ||
-                      'Nhập mã giảm giá'
-                    }
+                    placeholder="Nhập mã giảm giá của bạn"
                     className="flex-1 px-3.5 py-2 rounded-xl bg-background border border-border text-xs uppercase focus:outline-none focus:border-primary"
                   />
                   <button
                     type="button"
+                    disabled={checkingPromo}
                     onClick={handleApplyPromo}
-                    className="px-4 py-2 rounded-xl bg-burgundy text-burgundy-foreground text-xs font-semibold cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-burgundy text-burgundy-foreground text-xs font-semibold cursor-pointer disabled:opacity-50"
                   >
-                    Áp dụng
+                    {checkingPromo ? '...' : 'Áp dụng'}
                   </button>
                 </div>
                 {promoError && (

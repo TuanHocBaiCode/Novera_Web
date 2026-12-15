@@ -17,6 +17,7 @@ export async function GET() {
   if (!session) {
     const publicContent: SiteContent = {
       ...content,
+      promoCodes: [],
       brand: {
         ...content.brand,
         telegramBotToken: '',

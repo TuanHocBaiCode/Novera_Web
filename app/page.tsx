@@ -8,7 +8,7 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
-  Copy,
+  MessageCircle,
   Mountain,
   Ruler,
   Sparkles,
@@ -20,22 +20,19 @@ import AtelierMannequin, { BodyMetrics } from '@/components/atelier-mannequin'
 import ShowroomMap from '@/components/showroom-map'
 import { formatVND } from '@/lib/data'
 import { useStore } from '@/lib/store'
-import { sounds } from '@/lib/sound'
 
 export default function HomePage() {
-  const { siteContent, setOracleOpen, soundEnabled } = useStore()
+  const { siteContent, setOracleOpen } = useStore()
   const {
     brand,
     heroSlides,
     categories,
     products,
-    promoCodes,
     studioServices,
     testimonials,
   } = siteContent
 
   const [slide, setSlide] = useState(0)
-  const [copiedCode, setCopiedCode] = useState<string | null>(null)
   const [previewMetrics, setPreviewMetrics] = useState<BodyMetrics>({
     height: 165,
     bust: 86,
@@ -56,14 +53,6 @@ export default function HomePage() {
   const featuredProducts = products.filter((p) => p.featured)
   const displayFeatured =
     featuredProducts.length > 0 ? featuredProducts : products.slice(0, 6)
-  const activePromos = promoCodes.filter((p) => p.active)
-
-  const handleCopyCode = (code: string) => {
-    if (soundEnabled) sounds.playSuccess()
-    navigator.clipboard?.writeText(code).catch(() => {})
-    setCopiedCode(code)
-    setTimeout(() => setCopiedCode(null), 2200)
-  }
 
   return (
     <SiteShell>
@@ -461,58 +450,47 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 08. PROMO VOUCHER BANNER */}
-      {activePromos.length > 0 && (
-        <section id="uu-dai" className="max-w-7xl mx-auto px-4 sm:px-6 py-20">
-          <div className="rounded-[32px] bg-gradient-to-br from-burgundy via-[#8A1E2C] to-[#63121C] text-burgundy-foreground p-8 sm:p-12 shadow-2xl relative overflow-hidden">
-            <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[#E8C98A]/15 blur-3xl pointer-events-none" />
-            <div className="relative grid lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-5 space-y-3">
-                <div className="text-xs uppercase tracking-[0.26em] text-[#F5DC9F] font-semibold">
-                  Ưu đãi độc quyền {brand.name}
-                </div>
-                <h2 className="font-serif text-4xl sm:text-5xl font-bold">
-                  {brand.promoText}
-                </h2>
-                <p className="text-sm text-white/85 leading-relaxed">
-                  Nhấn để sao chép mã ưu đãi và áp dụng trực tiếp khi đặt May,
-                  Mua, Cho thuê hoặc Combo Makeup – Concept – Ngoại cảnh.
-                </p>
+      {/* 08. PROMO VOUCHER BANNER (Private Codes via Contact/Booking) */}
+      <section id="uu-dai" className="max-w-7xl mx-auto px-4 sm:px-6 py-20">
+        <div className="rounded-[32px] bg-gradient-to-br from-burgundy via-[#8A1E2C] to-[#63121C] text-burgundy-foreground p-8 sm:p-12 shadow-2xl relative overflow-hidden">
+          <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[#E8C98A]/15 blur-3xl pointer-events-none" />
+          <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div className="max-w-2xl space-y-3">
+              <div className="text-xs uppercase tracking-[0.26em] text-[#F5DC9F] font-semibold">
+                Ưu đãi độc quyền {brand.name}
               </div>
+              <h2 className="font-serif text-4xl sm:text-5xl font-bold">
+                {brand.promoText}
+              </h2>
+              <p className="text-sm text-white/85 leading-relaxed">
+                Dành riêng cho khách hàng đặt lịch sớm, đặt May • Bán • Cho thuê
+                hoặc Combo Makeup – Concept – Ngoại cảnh. Liên hệ Zalo hoặc ghé
+                Showroom để nhận mã ưu đãi riêng và nhập trực tiếp ở bước thanh
+                toán.
+              </p>
+            </div>
 
-              <div className="lg:col-span-7 grid sm:grid-cols-3 gap-4">
-                {activePromos.map((info) => (
-                  <button
-                    key={info.code}
-                    type="button"
-                    onClick={() => handleCopyCode(info.code)}
-                    className="p-4 rounded-2xl bg-white/10 hover:bg-white/18 border border-[#F5DC9F]/35 text-left transition-all cursor-pointer"
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="font-serif text-2xl font-bold text-[#F5DC9F]">
-                        -{info.percent}%
-                      </span>
-                      {copiedCode === info.code ? (
-                        <Check className="h-4 w-4 text-emerald-300" />
-                      ) : (
-                        <Copy className="h-4 w-4 text-white/70" />
-                      )}
-                    </div>
-                    <div className="mt-2 font-mono text-xs tracking-widest font-bold text-white">
-                      {info.code}
-                    </div>
-                    <div className="mt-1 text-[11px] text-white/80">
-                      {copiedCode === info.code
-                        ? 'Đã sao chép mã!'
-                        : info.label}
-                    </div>
-                  </button>
-                ))}
-              </div>
+            <div className="flex flex-wrap gap-3 shrink-0">
+              <a
+                href={brand.zaloUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="px-7 py-3.5 rounded-full bg-[#F5DC9F] hover:bg-white text-[#231B16] text-xs uppercase tracking-[0.18em] font-bold inline-flex items-center gap-2 transition-colors"
+              >
+                <MessageCircle className="h-4 w-4" />
+                <span>Nhắn Zalo nhận mã</span>
+              </a>
+              <Link
+                href="/atelier"
+                className="px-7 py-3.5 rounded-full bg-white/12 hover:bg-white/20 border border-[#F5DC9F]/40 text-white text-xs uppercase tracking-[0.18em] font-semibold inline-flex items-center gap-2 transition-colors"
+              >
+                <span>Đặt lịch hẹn</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
           </div>
-        </section>
-      )}
+        </div>
+      </section>
 
       {/* 09. TESTIMONIALS & SHOWROOM LOCATION */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-8 space-y-14">
