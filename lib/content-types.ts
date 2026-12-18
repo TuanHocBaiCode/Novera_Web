@@ -58,6 +58,17 @@ export interface BrandSettings {
   telegramChatId?: string
 }
 
+export interface DecorPackage {
+  id: string
+  name: string
+  tag: string
+  priceFrom: string
+  summary: string
+  highlights: string[]
+  image: string
+  featured?: boolean
+}
+
 export interface SiteContent {
   brand: BrandSettings
   heroSlides: HeroSlide[]
@@ -66,6 +77,8 @@ export interface SiteContent {
   promoCodes: PromoCodeItem[]
   studioServices: StudioService[]
   testimonials: TestimonialItem[]
+  decorGiaTien: DecorPackage[]
+  decorSuKien: DecorPackage[]
 }
 
 export const DEFAULT_SITE_CONTENT: SiteContent = {
@@ -143,4 +156,100 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     id: `testi-${i + 1}`,
     ...t,
   })),
+  decorGiaTien: [
+    {
+      id: 'gt-tieu-chuan',
+      name: 'Gói Gia Tiên Thanh Lịch',
+      tag: 'Hoa lụa cao cấp',
+      priceFrom: 'Từ 4.900.000đ',
+      summary:
+        'Phông lụa xếp nếp tông trắng kem – vàng champagne hoặc đỏ son truyền thống, gọn gàng, sáng không gian nhà phố.',
+      highlights: [
+        'Phông nền gia tiên + chữ Hỷ nghệ thuật & tên cô dâu chú rể',
+        'Bàn thờ gia tiên phủ khăn ren, bộ lư đồng & bình hoa sen/hồng cao cấp',
+        'Bàn hai họ dài 2.4m – 3.6m kèm 12 ghế Tiffany thắt nơ lụa',
+        'Bộ ấm tách trà sứ viền vàng + bảng Welcome đặt cổng',
+      ],
+      image: '/images/gia-tien.jpg',
+    },
+    {
+      id: 'gt-cao-cap',
+      name: 'Gói Gia Tiên Hoàng Kim',
+      tag: 'Bán chạy nhất',
+      priceFrom: 'Từ 8.500.000đ',
+      featured: true,
+      summary:
+        'Kết hợp hoa lụa nhập khẩu & hoa tươi điểm nhấn, kiến tạo không gian lễ ăn hỏi – vu quy sang trọng, lên hình rạng rỡ.',
+      highlights: [
+        'Cổng hoa vòm thiết kế riêng đồng bộ tông màu trong nhà',
+        'Phông gia tiên 3D khung vòm ánh vàng & rèm voan rủ mềm mại',
+        'Bàn hai họ 12–16 khách + hoa để bàn tươi & nước suối in tên riêng',
+        'Đôn đặt 6–8 mâm quả lễ vật & đội ngũ thi công – tháo dỡ trọn gói',
+      ],
+      image: '/images/gia-tien.jpg',
+    },
+    {
+      id: 'gt-luxury',
+      name: 'Gói Gia Tiên Hoa Tươi Độc Bản',
+      tag: '100% Hoa tươi • Thiết kế riêng',
+      priceFrom: 'Từ 15.900.000đ',
+      summary:
+        'Thiết kế 3D riêng theo kiến trúc tư gia với 100% hoa tươi nhập khẩu (hoa hồng Ecuador, lan hồ điệp, sen trắng).',
+      highlights: [
+        'Lên bản vẽ phối cảnh 3D duyệt trước ngày lễ',
+        'Cổng hoa tươi thiết kế nghệ thuật & lối đi trải thảm kem',
+        'Toàn bộ hoa bàn thờ, hoa bàn họ và trụ hoa dùng hoa tươi 100%',
+        'Tặng 01 bó hoa cầm tay cô dâu + hoa cài áo chú rể đồng điệu',
+      ],
+      image: '/images/gia-tien.jpg',
+    },
+  ],
+  decorSuKien: [
+    {
+      id: 'sk-tiec-cuoi',
+      name: 'Trang Trí Tiệc Cưới & Sân Khấu',
+      tag: 'Nhà hàng • Ngoài trời',
+      priceFrom: 'Từ 12.000.000đ',
+      featured: true,
+      summary:
+        'Biến hóa không gian tiệc cưới thành khu vườn ánh sáng với backdrop chụp ảnh, bàn gallery và lối đi sân khấu lãng mạn.',
+      highlights: [
+        'Backdrop chụp ảnh check-in kích thước lớn (4m – 6m) kết hoa nghệ thuật',
+        'Bàn Gallery trưng bày ảnh cưới, nến thủy tinh & khung ảnh mạ vàng',
+        'Lối đi sân khấu với trụ hoa + ánh sáng ấm áp',
+        'Thiết kế bảng tên tiệc, sơ đồ bàn & thiệp menu đồng bộ',
+      ],
+      image: '/images/su-kien.jpg',
+    },
+    {
+      id: 'sk-sinh-nhat',
+      name: 'Trang Trí Sinh Nhật • Thôi Nôi • Kỷ Niệm',
+      tag: 'Concept riêng',
+      priceFrom: 'Từ 3.500.000đ',
+      summary:
+        'Concept tinh tế từ tiệc sinh nhật ấm cúng, thôi nôi cho bé đến tiệc kỷ niệm ngày cưới theo bảng màu tươi sáng hiện đại.',
+      highlights: [
+        'Backdrop thiết kế theo chủ đề riêng & bóng nghệ thuật pastel/chrome',
+        'Bàn tiệc bánh kem, kệ trưng bày ảnh & phụ kiện decor cao cấp',
+        'Đèn LED chữ nổi tạo điểm nhấn chụp hình buổi tối',
+        'Hỗ trợ kết hợp gói chụp ảnh & quay video phóng sự NOVERA Studio',
+      ],
+      image: '/images/su-kien.jpg',
+    },
+    {
+      id: 'sk-doanh-nghiep',
+      name: 'Trang Trí Khai Trương • Gala • Hội Nghị',
+      tag: 'Doanh nghiệp • Thương hiệu',
+      priceFrom: 'Từ 6.800.000đ',
+      summary:
+        'Thi công backdrop sự kiện chuyên nghiệp, cổng hoa khai trương, khu vực photobooth chuẩn nhận diện thương hiệu.',
+      highlights: [
+        'Thiết kế & in ấn backdrop, standee, bảng check-in đúng màu thương hiệu',
+        'Cổng hoa / kệ hoa chúc mừng sang trọng & thảm đỏ sự kiện',
+        'Bố trí bàn tiếp tân, khu vực tea-break và sân khấu phát biểu',
+        'Thi công đúng tiến độ, hỗ trợ xuất hóa đơn & điều phối hiện trường',
+      ],
+      image: '/images/su-kien.jpg',
+    },
+  ],
 }

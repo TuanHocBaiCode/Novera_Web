@@ -316,7 +316,7 @@ export default function AdminDashboardPage() {
     { id: 'products', label: `Sản phẩm (${draft.products.length})`, icon: ShoppingBag },
     { id: 'promos', label: `Mã khuyến mãi (${draft.promoCodes.length})`, icon: Tag },
     { id: 'brand', label: 'Thương hiệu, QR & Banner', icon: ImageIcon },
-    { id: 'catalog', label: 'Danh mục & Studio', icon: Layers },
+    { id: 'catalog', label: 'Danh mục, Studio & Trang trí', icon: Layers },
     { id: 'account', label: 'Đánh giá & Tài khoản', icon: Settings },
   ]
 
@@ -1257,6 +1257,230 @@ export default function AdminDashboardPage() {
                         const next = [...draft.studioServices]
                         next[idx] = { ...srv, image: url }
                         setDraft({ ...draft, studioServices: next })
+                      }}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Decor Gia Tiên Packages */}
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <h2 className="font-serif text-2xl font-semibold">
+                  Gói Dịch Vụ Trang Trí Gia Tiên ({draft.decorGiaTien.length})
+                </h2>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setDraft({
+                      ...draft,
+                      decorGiaTien: [
+                        ...draft.decorGiaTien,
+                        {
+                          id: `gt-${Date.now()}`,
+                          name: 'Gói Gia Tiên Mới',
+                          tag: 'Thiết kế riêng',
+                          priceFrom: 'Từ 6.500.000đ',
+                          summary: 'Mô tả gói trang trí gia tiên...',
+                          highlights: ['Hạng mục 1', 'Hạng mục 2'],
+                          image: '/images/gia-tien.jpg',
+                        },
+                      ],
+                    })
+                  }
+                  className="px-4 py-2 rounded-full bg-burgundy text-burgundy-foreground text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  <span>Thêm gói Gia Tiên</span>
+                </button>
+              </div>
+              <div className="space-y-4">
+                {draft.decorGiaTien.map((pkg, idx) => (
+                  <div
+                    key={pkg.id}
+                    className="p-5 rounded-3xl bg-card border border-border space-y-3"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="font-semibold text-sm text-primary">
+                        {pkg.name}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setDraft({
+                            ...draft,
+                            decorGiaTien: draft.decorGiaTien.filter(
+                              (_, i) => i !== idx
+                            ),
+                          })
+                        }
+                        className="text-xs text-burgundy hover:underline cursor-pointer"
+                      >
+                        Xóa gói
+                      </button>
+                    </div>
+                    <div className="grid md:grid-cols-3 gap-3">
+                      <input
+                        value={pkg.name}
+                        onChange={(e) => {
+                          const next = [...draft.decorGiaTien]
+                          next[idx] = { ...pkg, name: e.target.value }
+                          setDraft({ ...draft, decorGiaTien: next })
+                        }}
+                        placeholder="Tên gói"
+                        className="px-3 py-2 rounded-xl bg-background border border-border text-sm"
+                      />
+                      <input
+                        value={pkg.priceFrom}
+                        onChange={(e) => {
+                          const next = [...draft.decorGiaTien]
+                          next[idx] = { ...pkg, priceFrom: e.target.value }
+                          setDraft({ ...draft, decorGiaTien: next })
+                        }}
+                        placeholder="Giá từ..."
+                        className="px-3 py-2 rounded-xl bg-background border border-border text-sm"
+                      />
+                      <input
+                        value={pkg.tag}
+                        onChange={(e) => {
+                          const next = [...draft.decorGiaTien]
+                          next[idx] = { ...pkg, tag: e.target.value }
+                          setDraft({ ...draft, decorGiaTien: next })
+                        }}
+                        placeholder="Nhãn nổi bật"
+                        className="px-3 py-2 rounded-xl bg-background border border-border text-sm"
+                      />
+                    </div>
+                    <textarea
+                      rows={2}
+                      value={pkg.summary}
+                      onChange={(e) => {
+                        const next = [...draft.decorGiaTien]
+                        next[idx] = { ...pkg, summary: e.target.value }
+                        setDraft({ ...draft, decorGiaTien: next })
+                      }}
+                      className="w-full px-3 py-2 rounded-xl bg-background border border-border text-sm"
+                    />
+                    <ImageUploadField
+                      label="Ảnh minh họa gói Gia Tiên"
+                      value={pkg.image}
+                      onChange={(url) => {
+                        const next = [...draft.decorGiaTien]
+                        next[idx] = { ...pkg, image: url }
+                        setDraft({ ...draft, decorGiaTien: next })
+                      }}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Decor Sự Kiện Packages */}
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <h2 className="font-serif text-2xl font-semibold">
+                  Gói Dịch Vụ Trang Trí Sự Kiện ({draft.decorSuKien.length})
+                </h2>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setDraft({
+                      ...draft,
+                      decorSuKien: [
+                        ...draft.decorSuKien,
+                        {
+                          id: `sk-${Date.now()}`,
+                          name: 'Gói Trang Trí Sự Kiện Mới',
+                          tag: 'Concept riêng',
+                          priceFrom: 'Từ 5.000.000đ',
+                          summary: 'Mô tả gói trang trí sự kiện...',
+                          highlights: ['Hạng mục 1', 'Hạng mục 2'],
+                          image: '/images/su-kien.jpg',
+                        },
+                      ],
+                    })
+                  }
+                  className="px-4 py-2 rounded-full bg-burgundy text-burgundy-foreground text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  <span>Thêm gói Sự Kiện</span>
+                </button>
+              </div>
+              <div className="space-y-4">
+                {draft.decorSuKien.map((pkg, idx) => (
+                  <div
+                    key={pkg.id}
+                    className="p-5 rounded-3xl bg-card border border-border space-y-3"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="font-semibold text-sm text-primary">
+                        {pkg.name}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setDraft({
+                            ...draft,
+                            decorSuKien: draft.decorSuKien.filter(
+                              (_, i) => i !== idx
+                            ),
+                          })
+                        }
+                        className="text-xs text-burgundy hover:underline cursor-pointer"
+                      >
+                        Xóa gói
+                      </button>
+                    </div>
+                    <div className="grid md:grid-cols-3 gap-3">
+                      <input
+                        value={pkg.name}
+                        onChange={(e) => {
+                          const next = [...draft.decorSuKien]
+                          next[idx] = { ...pkg, name: e.target.value }
+                          setDraft({ ...draft, decorSuKien: next })
+                        }}
+                        placeholder="Tên gói"
+                        className="px-3 py-2 rounded-xl bg-background border border-border text-sm"
+                      />
+                      <input
+                        value={pkg.priceFrom}
+                        onChange={(e) => {
+                          const next = [...draft.decorSuKien]
+                          next[idx] = { ...pkg, priceFrom: e.target.value }
+                          setDraft({ ...draft, decorSuKien: next })
+                        }}
+                        placeholder="Giá từ..."
+                        className="px-3 py-2 rounded-xl bg-background border border-border text-sm"
+                      />
+                      <input
+                        value={pkg.tag}
+                        onChange={(e) => {
+                          const next = [...draft.decorSuKien]
+                          next[idx] = { ...pkg, tag: e.target.value }
+                          setDraft({ ...draft, decorSuKien: next })
+                        }}
+                        placeholder="Nhãn nổi bật"
+                        className="px-3 py-2 rounded-xl bg-background border border-border text-sm"
+                      />
+                    </div>
+                    <textarea
+                      rows={2}
+                      value={pkg.summary}
+                      onChange={(e) => {
+                        const next = [...draft.decorSuKien]
+                        next[idx] = { ...pkg, summary: e.target.value }
+                        setDraft({ ...draft, decorSuKien: next })
+                      }}
+                      className="w-full px-3 py-2 rounded-xl bg-background border border-border text-sm"
+                    />
+                    <ImageUploadField
+                      label="Ảnh minh họa gói Sự Kiện"
+                      value={pkg.image}
+                      onChange={(url) => {
+                        const next = [...draft.decorSuKien]
+                        next[idx] = { ...pkg, image: url }
+                        setDraft({ ...draft, decorSuKien: next })
                       }}
                     />
                   </div>

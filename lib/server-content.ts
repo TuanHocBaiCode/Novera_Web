@@ -19,6 +19,14 @@ function mergeWithDefaults(parsed: Partial<SiteContent>): SiteContent {
       ...DEFAULT_SITE_CONTENT.brand,
       ...(parsed.brand || {}),
     },
+    decorGiaTien:
+      Array.isArray(parsed.decorGiaTien) && parsed.decorGiaTien.length > 0
+        ? parsed.decorGiaTien
+        : DEFAULT_SITE_CONTENT.decorGiaTien,
+    decorSuKien:
+      Array.isArray(parsed.decorSuKien) && parsed.decorSuKien.length > 0
+        ? parsed.decorSuKien
+        : DEFAULT_SITE_CONTENT.decorSuKien,
   }
 }
 

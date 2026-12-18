@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 import {
+  ChevronDown,
   Heart,
   LogOut,
   Menu,
@@ -24,10 +25,27 @@ const NAV_LINKS = [
   { href: '/', label: 'Trang chủ' },
   { href: '/san-pham', label: 'Sản phẩm' },
   { href: '/atelier', label: 'Atelier May đo' },
-  { href: '/dich-vu', label: 'Makeup & Studio' },
   { href: '/bo-suu-tap', label: 'Lookbook' },
   { href: '/tra-cuu', label: 'Tra cứu đơn' },
   { href: '/gioi-thieu', label: 'Về NOVERA' },
+]
+
+const SERVICE_LINKS = [
+  {
+    href: '/dich-vu',
+    label: 'Makeup • Concept • Ngoại cảnh',
+    desc: 'Trang điểm & chụp ảnh trọn gói',
+  },
+  {
+    href: '/trang-tri-gia-tien',
+    label: 'Trang trí Gia Tiên',
+    desc: 'Lễ ăn hỏi, vu quy & thành hôn tại tư gia',
+  },
+  {
+    href: '/trang-tri-su-kien',
+    label: 'Trang trí Sự Kiện',
+    desc: 'Tiệc cưới, sinh nhật, khai trương & gala',
+  },
 ]
 
 const THEMES: { id: BrightTheme; label: string; swatch: string }[] = [
@@ -55,6 +73,12 @@ export default function Header() {
   } = useStore()
   const [mobileOpen, setMobileOpen] = useState(false)
   const [themeOpen, setThemeOpen] = useState(false)
+  const [servicesOpen, setServicesOpen] = useState(false)
+
+  const isServiceActive =
+    pathname.startsWith('/dich-vu') ||
+    pathname.startsWith('/trang-tri-gia-tien') ||
+    pathname.startsWith('/trang-tri-su-kien')
 
   const { brand } = siteContent
   const hotlineHref = `tel:${brand.hotline.replace(/[^0-9+]/g, '')}`
@@ -173,11 +197,87 @@ export default function Header() {
 
           {/* Desktop Nav */}
           <nav className="hidden xl:flex items-center gap-5 2xl:gap-7">
-            {NAV_LINKS.map((link) => {
+            {NAV_LINKS.slice(0, 3).map((link) => {
               const active =
                 link.href === '/'
                   ? pathname === '/'
                   : pathname.startsWith(link.href)
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => soundEnabled && sounds.playClick()}
+                  className={`whitespace-nowrap text-[11px] uppercase tracking-[0.12em] transition-colors relative py-1 ${
+                    active
+                      ? 'text-primary font-semibold'
+                      : 'text-foreground/80 hover:text-primary'
+                  }`}
+                >
+                  {link.label}
+                  {active && (
+                    <span className="absolute inset-x-0 -bottom-0.5 h-[1.5px] bg-primary rounded-full" />
+                  )}
+                </Link>
+              )
+            })}
+
+            {/* Services Dropdown */}
+            <div
+              className="relative"
+              onMouseEnter={() => setServicesOpen(true)}
+              onMouseLeave={() => setServicesOpen(false)}
+            >
+              <button
+                type="button"
+                onClick={() => setServicesOpen((v) => !v)}
+                className={`whitespace-nowrap text-[11px] uppercase tracking-[0.12em] transition-colors relative py-1 inline-flex items-center gap-1 cursor-pointer ${
+                  isServiceActive
+                    ? 'text-primary font-semibold'
+                    : 'text-foreground/80 hover:text-primary'
+                }`}
+              >
+                <span>Dịch vụ</span>
+                <ChevronDown className="h-3.5 w-3.5" />
+                {isServiceActive && (
+                  <span className="absolute inset-x-0 -bottom-0.5 h-[1.5px] bg-primary rounded-full" />
+                )}
+              </button>
+
+              {servicesOpen && (
+                <div className="absolute left-0 top-full pt-2 w-72 z-50">
+                  <div className="rounded-2xl border border-border bg-card shadow-xl p-2 space-y-1">
+                    {SERVICE_LINKS.map((srv) => {
+                      const active = pathname.startsWith(srv.href)
+                      return (
+                        <Link
+                          key={srv.href}
+                          href={srv.href}
+                          onClick={() => {
+                            if (soundEnabled) sounds.playClick()
+                            setServicesOpen(false)
+                          }}
+                          className={`block px-3.5 py-2.5 rounded-xl transition-colors ${
+                            active
+                              ? 'bg-secondary text-primary'
+                              : 'hover:bg-secondary/60 text-foreground'
+                          }`}
+                        >
+                          <div className="text-xs font-semibold">
+                            {srv.label}
+                          </div>
+                          <div className="text-[11px] text-muted-foreground mt-0.5">
+                            {srv.desc}
+                          </div>
+                        </Link>
+                      )
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {NAV_LINKS.slice(3).map((link) => {
+              const active = pathname.startsWith(link.href)
               return (
                 <Link
                   key={link.href}
@@ -319,7 +419,30 @@ export default function Header() {
         {/* Mobile Nav Drawer */}
         {mobileOpen && (
           <div className="xl:hidden border-t border-border bg-card px-4 py-4 space-y-2">
-            {NAV_LINKS.map((link) => (
+            {NAV_LINKS.slice(0, 3).map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileOpen(false)}
+                className="block py-2.5 px-3 rounded-xl text-sm font-medium text-foreground/90 hover:bg-secondary hover:text-primary transition-colors"
+              >
+                {link.label}
+              </Link>
+            ))}
+            <div className="px-3 pt-1 pb-0.5 text-[10px] uppercase tracking-widest text-primary font-bold">
+              Dịch vụ
+            </div>
+            {SERVICE_LINKS.map((srv) => (
+              <Link
+                key={srv.href}
+                href={srv.href}
+                onClick={() => setMobileOpen(false)}
+                className="block py-2 pl-5 pr-3 rounded-xl text-sm font-medium text-foreground/90 hover:bg-secondary hover:text-primary transition-colors"
+              >
+                {srv.label}
+              </Link>
+            ))}
+            {NAV_LINKS.slice(3).map((link) => (
               <Link
                 key={link.href}
                 href={link.href}

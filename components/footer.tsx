@@ -69,6 +69,16 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/trang-tri-gia-tien" className="hover:text-primary">
+                  Dịch vụ Trang trí Gia Tiên
+                </Link>
+              </li>
+              <li>
+                <Link href="/trang-tri-su-kien" className="hover:text-primary">
+                  Dịch vụ Trang trí Sự Kiện
+                </Link>
+              </li>
+              <li>
                 <Link href="/bo-suu-tap" className="hover:text-primary">
                   Lookbook & Bộ sưu tập 2026
                 </Link>
