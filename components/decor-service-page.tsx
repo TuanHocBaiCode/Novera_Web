@@ -367,19 +367,14 @@ export default function DecorServicePage({
             </div>
           ) : (
             <form onSubmit={handleBook} className="space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-border">
-                <div>
-                  <h2 className="font-serif text-3xl font-semibold text-foreground">
-                    Đăng Ký Tư Vấn & Giữ Lịch {serviceLabel}
-                  </h2>
-                  <p className="text-xs text-muted-foreground mt-0.5">
-                    Giảm thêm ưu đãi khi kết hợp cùng Áo cưới, Áo dài, Vest &
-                    Makeup tại {brand.name}.
-                  </p>
-                </div>
-                <span className="px-3 py-1 rounded-full bg-burgundy/10 text-burgundy text-xs font-semibold">
-                  {brand.promoText}
-                </span>
+              <div className="pb-4 border-b border-border">
+                <h2 className="font-serif text-3xl font-semibold text-foreground">
+                  Đăng Ký Tư Vấn & Giữ Lịch {serviceLabel}
+                </h2>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  Tư vấn trọn gói khi kết hợp cùng Áo cưới, Áo dài, Vest &
+                  Makeup tại {brand.name}.
+                </p>
               </div>
 
               <div className="grid sm:grid-cols-2 gap-4">

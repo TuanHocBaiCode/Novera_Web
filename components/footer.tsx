@@ -25,12 +25,9 @@ export default function Footer() {
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed">
               Chuyên nhận <strong>{brand.servicesText}</strong> Vest, Áo cưới,
-              Áo dài, Đồ thiết kế, Đồ thổ cẩm cùng dịch vụ Makeup, Concept và
-              Chụp ảnh Ngoại cảnh trọn gói.
+              Áo dài, Đồ thiết kế, Đồ thổ cẩm cùng dịch vụ Makeup, Concept,
+              Ngoại cảnh và Trang trí Gia Tiên – Sự Kiện trọn gói.
             </p>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-burgundy/10 text-burgundy text-xs font-semibold">
-              <span>Ưu đãi đặc biệt: {brand.promoText}</span>
-            </div>
           </div>
 
           {/* 5 Product Lines */}
@@ -90,7 +87,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/thanh-toan" className="hover:text-primary">
-                  Đặt hàng & Áp mã giảm giá
+                  Đặt hàng & Thanh toán
                 </Link>
               </li>
               <li>

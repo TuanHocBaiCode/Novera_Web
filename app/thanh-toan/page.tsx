@@ -502,9 +502,9 @@ export default function CheckoutPage() {
               )}
 
               <div className="space-y-2 pt-2">
-                <label className="text-xs font-semibold flex items-center gap-1.5 text-burgundy">
-                  <Tag className="h-3.5 w-3.5" />
-                  <span>Mã khuyến mãi ({brand.promoText})</span>
+                <label className="text-xs font-semibold flex items-center gap-1.5 text-foreground">
+                  <Tag className="h-3.5 w-3.5 text-primary" />
+                  <span>Mã khách hàng (nếu có)</span>
                 </label>
                 <div className="flex gap-2">
                   <input

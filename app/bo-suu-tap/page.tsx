@@ -71,7 +71,7 @@ export default function LookbookPage() {
                 Ấn Phẩm {brand.name}
               </h2>
               <p className="text-xs text-muted-foreground mt-0.5">
-                {brand.servicesText} • {brand.promoText}
+                {brand.servicesText}
               </p>
             </div>
           </div>

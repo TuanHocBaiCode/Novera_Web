@@ -8,7 +8,6 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
-  MessageCircle,
   Mountain,
   Ruler,
   Sparkles,
@@ -163,13 +162,13 @@ export default function HomePage() {
 
                 <div className="absolute -bottom-5 left-3 sm:-left-6 rounded-2xl bg-card/95 backdrop-blur-md border border-primary/35 p-3.5 sm:p-4 shadow-xl max-w-[220px] sm:max-w-[230px]">
                   <div className="text-[10px] uppercase tracking-[0.2em] text-burgundy font-bold">
-                    Ưu đãi đặc quyền
+                    Dịch vụ trọn gói
                   </div>
-                  <div className="font-serif text-2xl font-bold text-primary mt-0.5">
-                    {brand.promoText}
+                  <div className="font-serif text-xl font-bold text-primary mt-0.5">
+                    {brand.servicesText}
                   </div>
                   <div className="text-[11px] text-muted-foreground mt-0.5">
-                    Áp dụng {brand.servicesText} & Studio
+                    Thiết kế & may đo chuẩn phom theo dáng
                   </div>
                 </div>
 
@@ -203,9 +202,7 @@ export default function HomePage() {
               <span className="text-primary/40">✦</span>
               <span>{categories.map((c) => c.name.toUpperCase()).join(' • ')}</span>
               <span className="text-primary/40">✦</span>
-              <span className="text-burgundy font-semibold">
-                {brand.promoText}
-              </span>
+              <span>TRANG TRÍ GIA TIÊN • SỰ KIỆN</span>
               <span className="text-primary/40">✦</span>
               <span>MAKEUP • CONCEPT • NGOẠI CẢNH</span>
               <span className="text-primary/40">✦</span>
@@ -415,7 +412,7 @@ export default function HomePage() {
               {[
                 { num: '100%', label: 'May đo theo dáng' },
                 { num: `${categories.length} dòng`, label: 'Sản phẩm chủ lực' },
-                { num: '10-30%', label: 'Ưu đãi đặt sớm' },
+                { num: 'Trọn gói', label: 'Studio & Trang trí' },
               ].map((s) => (
                 <div
                   key={s.label}
@@ -450,50 +447,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 08. PROMO VOUCHER BANNER (Private Codes via Contact/Booking) */}
-      <section id="uu-dai" className="max-w-7xl mx-auto px-4 sm:px-6 py-20">
-        <div className="rounded-[32px] bg-gradient-to-br from-burgundy via-[#8A1E2C] to-[#63121C] text-burgundy-foreground p-8 sm:p-12 shadow-2xl relative overflow-hidden">
-          <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[#E8C98A]/15 blur-3xl pointer-events-none" />
-          <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-            <div className="max-w-2xl space-y-3">
-              <div className="text-xs uppercase tracking-[0.26em] text-[#F5DC9F] font-semibold">
-                Ưu đãi độc quyền {brand.name}
-              </div>
-              <h2 className="font-serif text-4xl sm:text-5xl font-bold">
-                {brand.promoText}
-              </h2>
-              <p className="text-sm text-white/85 leading-relaxed">
-                Dành riêng cho khách hàng đặt lịch sớm, đặt May • Bán • Cho thuê
-                hoặc Combo Makeup – Concept – Ngoại cảnh. Liên hệ Zalo hoặc ghé
-                Showroom để nhận mã ưu đãi riêng và nhập trực tiếp ở bước thanh
-                toán.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-3 shrink-0">
-              <a
-                href={brand.zaloUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="px-7 py-3.5 rounded-full bg-[#F5DC9F] hover:bg-white text-[#231B16] text-xs uppercase tracking-[0.18em] font-bold inline-flex items-center gap-2 transition-colors"
-              >
-                <MessageCircle className="h-4 w-4" />
-                <span>Nhắn Zalo nhận mã</span>
-              </a>
-              <Link
-                href="/atelier"
-                className="px-7 py-3.5 rounded-full bg-white/12 hover:bg-white/20 border border-[#F5DC9F]/40 text-white text-xs uppercase tracking-[0.18em] font-semibold inline-flex items-center gap-2 transition-colors"
-              >
-                <span>Đặt lịch hẹn</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 09. TESTIMONIALS & SHOWROOM LOCATION */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-8 space-y-14">
+      {/* 08. TESTIMONIALS & SHOWROOM LOCATION */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-16 pb-8 space-y-14">
         <div className="grid md:grid-cols-3 gap-6">
           {testimonials.map((t) => (
             <div

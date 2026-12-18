@@ -165,18 +165,13 @@ export default function AtelierPage() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
-                <div className="flex items-center justify-between border-b border-border pb-4">
-                  <div>
-                    <h2 className="font-serif text-2xl font-semibold text-foreground">
-                      Thông Tin Đặt Lịch Showroom
-                    </h2>
-                    <p className="text-xs text-muted-foreground mt-0.5">
-                      {brand.address}
-                    </p>
-                  </div>
-                  <span className="px-3 py-1 rounded-full bg-burgundy/10 text-burgundy text-xs font-semibold">
-                    {brand.promoText}
-                  </span>
+                <div className="border-b border-border pb-4">
+                  <h2 className="font-serif text-2xl font-semibold text-foreground">
+                    Thông Tin Đặt Lịch Showroom
+                  </h2>
+                  <p className="text-xs text-muted-foreground mt-0.5">
+                    {brand.address}
+                  </p>
                 </div>
 
                 <div className="grid sm:grid-cols-2 gap-4">

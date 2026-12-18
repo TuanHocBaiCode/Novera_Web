@@ -8,7 +8,7 @@ import { useStore } from '@/lib/store'
 const COMBOS = [
   {
     name: 'Combo Thanh Xuân Concept',
-    discount: 'Giảm 15%',
+    tag: 'Gói Studio',
     price: '3.900.000đ',
     items: [
       '01 trang phục tự chọn (Áo dài / Đầm thiết kế / Thổ cẩm)',
@@ -19,7 +19,7 @@ const COMBOS = [
   },
   {
     name: 'Combo Ngày Cưới Hoàn Hảo',
-    discount: 'Giảm 25%',
+    tag: 'Gói Cưới Trọn Gói',
     featured: true,
     price: '11.500.000đ',
     items: [
@@ -31,7 +31,7 @@ const COMBOS = [
   },
   {
     name: 'Combo Ngoại Cảnh Cao Nguyên',
-    discount: 'Giảm 30%',
+    tag: 'Gói Ngoại Cảnh',
     price: '14.900.000đ',
     items: [
       '03 bộ trang phục tự chọn (Áo cưới, Vest, Đồ thổ cẩm)',
@@ -119,11 +119,11 @@ export default function StudioServicesPage() {
 
         <div className="space-y-8">
           <div className="text-center space-y-2">
-            <div className="text-xs uppercase tracking-[0.25em] text-burgundy font-bold">
-              Ưu Đãi {brand.promoText}
+            <div className="text-xs uppercase tracking-[0.25em] text-primary font-bold">
+              Trọn Gói Tại {brand.name}
             </div>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-foreground">
-              Gói Combo Trọn Gói Tiết Kiệm
+              Gói Combo Dịch Vụ Trọn Gói
             </h2>
           </div>
 
@@ -139,8 +139,8 @@ export default function StudioServicesPage() {
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <span className="px-3 py-1 rounded-full bg-burgundy text-burgundy-foreground text-[11px] font-bold">
-                      {combo.discount}
+                    <span className="px-3 py-1 rounded-full bg-secondary text-primary text-[11px] font-bold">
+                      {combo.tag}
                     </span>
                     {combo.featured && (
                       <span className="text-[11px] font-semibold text-primary">
@@ -169,7 +169,7 @@ export default function StudioServicesPage() {
                     href="/atelier"
                     className="w-full py-3 rounded-full bg-primary hover:bg-accent text-primary-foreground text-xs uppercase tracking-widest font-semibold flex items-center justify-center gap-2 transition-colors"
                   >
-                    <span>Giữ suất ưu đãi</span>
+                    <span>Đặt lịch tư vấn gói</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                   <a

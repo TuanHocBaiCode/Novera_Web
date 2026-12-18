@@ -92,10 +92,7 @@ export default function Header() {
           <div className="flex items-center justify-center gap-1.5 font-medium">
             <Sparkles className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-[#E8C98A] shrink-0" />
             <span>
-              {brand.servicesText} •{' '}
-              <strong className="text-[#F5DC9F] font-semibold">
-                {brand.promoText}
-              </strong>
+              {brand.name} • {brand.servicesText}
             </span>
           </div>
           <div className="flex items-center gap-3">

@@ -196,10 +196,6 @@ export default function Drawers() {
                     {formatVND(cartTotal)}
                   </span>
                 </div>
-                <p className="text-[11px] text-burgundy">
-                  * Bạn có mã khuyến mãi từ {siteContent.brand.name}? Hãy nhập
-                  ở bước thanh toán để nhận ưu đãi.
-                </p>
                 <Link
                   href="/thanh-toan"
                   onClick={() => setCartOpen(false)}
