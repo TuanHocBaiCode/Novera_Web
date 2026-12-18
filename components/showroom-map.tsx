@@ -7,7 +7,7 @@ export default function ShowroomMap() {
   const { siteContent } = useStore()
   const { brand } = siteContent
   const encodedAddress = encodeURIComponent(brand.address)
-  const embedUrl = `https://maps.google.com/maps?q=${encodedAddress}&t=&z=16&ie=UTF8&iwloc=&output=embed`
+  const embedUrl = `https://www.google.com/maps?q=${encodedAddress}&hl=vi&z=16&output=embed`
   const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodedAddress}`
   const hotlineHref = `tel:${brand.hotline.replace(/[^0-9+]/g, '')}`
 
@@ -65,6 +65,16 @@ export default function ShowroomMap() {
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
         />
+        {/* Clean direct link overlay covering Google's broken in-iframe "Mở trong Maps" button */}
+        <a
+          href={directionsUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="absolute top-2.5 left-2.5 z-10 px-3.5 py-2 rounded-lg bg-white hover:bg-secondary text-[#1a73e8] text-xs font-semibold shadow-md border border-border/60 inline-flex items-center gap-1.5 transition-colors"
+        >
+          <span>Mở trong Maps</span>
+          <ExternalLink className="h-3.5 w-3.5" />
+        </a>
       </div>
     </div>
   )
