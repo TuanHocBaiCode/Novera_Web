@@ -126,7 +126,7 @@ export default function Header() {
             ) : currentUser ? (
               <div className="inline-flex items-center gap-2.5">
                 <Link
-                  href={`/tra-cuu?q=${encodeURIComponent(currentUser.phone)}`}
+                  href="/tra-cuu"
                   className="inline-flex items-center gap-1 text-[#F5DC9F] hover:text-white transition-colors font-semibold"
                   title="Xem đơn hàng của bạn"
                 >
@@ -472,7 +472,7 @@ export default function Header() {
             ) : currentUser ? (
               <div className="flex items-center justify-between gap-2 pt-1 border-t border-border/60">
                 <Link
-                  href={`/tra-cuu?q=${encodeURIComponent(currentUser.phone)}`}
+                  href="/tra-cuu"
                   onClick={() => setMobileOpen(false)}
                   className="py-2 px-3 text-sm font-semibold text-primary truncate"
                 >

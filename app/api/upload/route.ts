@@ -1,13 +1,17 @@
 import fs from 'fs/promises'
 import path from 'path'
 import { NextResponse } from 'next/server'
+import {
+  checkRateLimit,
+  getClientIp,
+  validateImageBuffer,
+} from '@/lib/security'
 import { getAdminSession } from '@/lib/server-auth'
 import {
   isSupabaseConfigured,
   supabaseUploadImage,
 } from '@/lib/supabase-rest'
 
-const ALLOWED_EXTS = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif'])
 const MAX_SIZE_BYTES = 8 * 1024 * 1024 // 8MB
 
 export async function POST(request: Request) {
@@ -16,6 +20,15 @@ export async function POST(request: Request) {
     return NextResponse.json(
       { error: 'Bạn cần đăng nhập Admin để tải ảnh lên.' },
       { status: 401 }
+    )
+  }
+
+  const ip = getClientIp(request)
+  const rl = checkRateLimit(`admin-upload:${ip}`, 40, 10 * 60 * 1000)
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: 'Tải lên quá nhanh. Vui lòng thử lại sau ít phút.' },
+      { status: 429 }
     )
   }
 
@@ -36,26 +49,27 @@ export async function POST(request: Request) {
       )
     }
 
-    const origExt = path.extname(file.name).toLowerCase() || '.jpg'
-    const ext = ALLOWED_EXTS.has(origExt) ? origExt : '.jpg'
+    const buffer = Buffer.from(await file.arrayBuffer())
+    const check = validateImageBuffer(buffer)
+    if (!check.valid) {
+      return NextResponse.json({ error: check.error }, { status: 400 })
+    }
+
     const baseName = path
       .basename(file.name, path.extname(file.name))
       .replace(/[^a-zA-Z0-9_-]/g, '-')
       .slice(0, 40)
-    const fileName = `${Date.now()}-${baseName || 'image'}${ext}`
-    const buffer = Buffer.from(await file.arrayBuffer())
+    const fileName = `${Date.now()}-${baseName || 'image'}${check.ext}`
 
-    // Use Supabase Storage when configured (Vercel production)
     if (isSupabaseConfigured()) {
       const publicUrl = await supabaseUploadImage(
         fileName,
         buffer,
-        file.type || 'image/jpeg'
+        check.contentType
       )
       return NextResponse.json({ ok: true, url: publicUrl })
     }
 
-    // Fallback to local public/uploads/ for local dev
     const uploadDir = path.join(process.cwd(), 'public', 'uploads')
     await fs.mkdir(uploadDir, { recursive: true })
     await fs.writeFile(path.join(uploadDir, fileName), buffer)

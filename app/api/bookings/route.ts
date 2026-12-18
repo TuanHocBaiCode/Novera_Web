@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { checkRateLimit, getClientIp } from '@/lib/security'
 import { getAdminSession } from '@/lib/server-auth'
 import { readSiteContent } from '@/lib/server-content'
 import {
@@ -26,6 +27,15 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
+    const ip = getClientIp(request)
+    const rl = checkRateLimit(`booking:${ip}`, 8, 15 * 60 * 1000)
+    if (!rl.allowed) {
+      return NextResponse.json(
+        { error: 'Bạn đang gửi quá nhiều yêu cầu. Vui lòng chờ vài phút.' },
+        { status: 429 }
+      )
+    }
+
     const body = await request.json()
     const fullName = String(body?.fullName || '').trim()
     const phone = String(body?.phone || '').trim()

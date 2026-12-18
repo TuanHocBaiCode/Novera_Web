@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { checkRateLimit, getClientIp } from '@/lib/security'
 import {
   createUserSession,
   registerCustomer,
@@ -8,6 +9,18 @@ import {
 
 export async function POST(request: Request) {
   try {
+    const ip = getClientIp(request)
+    const rl = checkRateLimit(`register:${ip}`, 5, 30 * 60 * 1000)
+    if (!rl.allowed) {
+      return NextResponse.json(
+        {
+          error:
+            'Bạn đã đăng ký quá nhiều lần. Vui lòng thử lại sau ít phút.',
+        },
+        { status: 429 }
+      )
+    }
+
     const body = await request.json()
     const result = await registerCustomer({
       fullName: String(body?.fullName || ''),

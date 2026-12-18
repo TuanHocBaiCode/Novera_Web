@@ -351,7 +351,7 @@ export default function DecorServicePage({
               </p>
               <div className="flex flex-wrap justify-center gap-3">
                 <Link
-                  href={`/tra-cuu?q=${encodeURIComponent(phone)}`}
+                  href={`/tra-cuu?phone=${encodeURIComponent(phone)}&code=${encodeURIComponent(bookingCode)}`}
                   className="px-6 py-2.5 rounded-full border border-primary/50 text-xs uppercase tracking-widest font-semibold"
                 >
                   Tra cứu yêu cầu

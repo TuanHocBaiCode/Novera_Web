@@ -1,17 +1,19 @@
 'use client'
 
 import Link from 'next/link'
-import { Suspense, useEffect, useState } from 'react'
+import { Suspense, useCallback, useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import {
   Calendar,
   CheckCircle2,
   ClipboardList,
+  Hash,
   Loader2,
   Phone,
   QrCode,
   Ruler,
   Search,
+  ShieldCheck,
   ShoppingBag,
   XCircle,
 } from 'lucide-react'
@@ -25,6 +27,10 @@ import type {
   OrderStatus,
 } from '@/lib/server-records'
 import { useStore } from '@/lib/store'
+
+interface LookupOrder extends OrderRecord {
+  hasPaymentProof?: boolean
+}
 
 const ORDER_STEPS: { key: OrderStatus; label: string }[] = [
   { key: 'moi', label: 'Đơn mới' },
@@ -40,28 +46,53 @@ const BOOKING_STEPS: { key: BookingStatus; label: string }[] = [
 ]
 
 function LookupContent() {
-  const { siteContent } = useStore()
+  const { siteContent, currentUser } = useStore()
   const { brand } = siteContent
   const searchParams = useSearchParams()
-  const initialQ = searchParams.get('q') || ''
+  const initialPhone = searchParams.get('phone') || ''
+  const initialCode = searchParams.get('code') || ''
 
-  const [query, setQuery] = useState(initialQ)
+  const [phoneInput, setPhoneInput] = useState(initialPhone)
+  const [codeInput, setCodeInput] = useState(initialCode)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [searched, setSearched] = useState(false)
-  const [orders, setOrders] = useState<OrderRecord[]>([])
+  const [orders, setOrders] = useState<LookupOrder[]>([])
   const [bookings, setBookings] = useState<BookingRecord[]>([])
   const [openQrId, setOpenQrId] = useState<string | null>(null)
 
-  const performLookup = async (q: string) => {
-    const trimmed = q.trim()
-    if (!trimmed) return
+  const fetchMine = useCallback(async () => {
     setLoading(true)
     setError('')
     try {
-      const res = await fetch(`/api/lookup?q=${encodeURIComponent(trimmed)}`, {
-        cache: 'no-store',
-      })
+      const res = await fetch('/api/lookup?mine=1', { cache: 'no-store' })
+      const data = await res.json()
+      if (res.ok) {
+        setOrders(data.orders || [])
+        setBookings(data.bookings || [])
+        setSearched(true)
+      }
+    } catch {
+      setError('Lỗi kết nối máy chủ. Vui lòng thử lại.')
+    } finally {
+      setLoading(false)
+    }
+  }, [])
+
+  const performGuestLookup = useCallback(async (phone: string, code: string) => {
+    const p = phone.trim()
+    const c = code.trim().toUpperCase()
+    if (!p || !c) {
+      setError('Vui lòng nhập đầy đủ Số điện thoại và Mã đơn (NV-... hoặc AT-...).')
+      return
+    }
+    setLoading(true)
+    setError('')
+    try {
+      const res = await fetch(
+        `/api/lookup?phone=${encodeURIComponent(p)}&code=${encodeURIComponent(c)}`,
+        { cache: 'no-store' }
+      )
       const data = await res.json()
       if (!res.ok) {
         setError(data.error || 'Không thể tra cứu.')
@@ -78,17 +109,19 @@ function LookupContent() {
     } finally {
       setLoading(false)
     }
-  }
+  }, [])
 
   useEffect(() => {
-    if (initialQ) {
-      performLookup(initialQ)
+    if (initialPhone && initialCode) {
+      performGuestLookup(initialPhone, initialCode)
+    } else if (currentUser) {
+      fetchMine()
     }
-  }, [initialQ])
+  }, [initialPhone, initialCode, currentUser, performGuestLookup, fetchMine])
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    performLookup(query)
+    performGuestLookup(phoneInput, codeInput)
   }
 
   const buildVietQrUrl = (amount: number, transferInfo: string) => {
@@ -106,41 +139,63 @@ function LookupContent() {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 space-y-10">
-      {/* Header */}
       <div className="text-center max-w-2xl mx-auto space-y-3">
         <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-primary font-semibold">
           <ClipboardList className="h-4 w-4" />
-          <span>Tra Cứu Trực Tuyến • {brand.name}</span>
+          <span>Tra Cứu Bảo Mật • {brand.name}</span>
         </div>
         <h1 className="font-serif text-4xl sm:text-5xl font-semibold text-foreground">
           Tra Cứu Đơn Hàng & Lịch Hẹn
         </h1>
         <p className="text-sm text-muted-foreground">
-          Nhập <strong>Số điện thoại</strong> bạn đã dùng khi đặt hàng/đặt lịch
-          (hoặc mã đơn <code className="font-mono">NV-...</code>, mã lịch{' '}
-          <code className="font-mono">AT-...</code>) để kiểm tra tiến độ xử lý.
+          {currentUser ? (
+            <>
+              Đang hiển thị đơn hàng & lịch hẹn của thành viên{' '}
+              <strong>{currentUser.fullName}</strong> ({currentUser.phone}).
+            </>
+          ) : (
+            <>
+              Để bảo vệ quyền riêng tư, vui lòng nhập đồng thời{' '}
+              <strong>Số điện thoại</strong> và{' '}
+              <strong>Mã đơn / Mã lịch</strong> (hoặc{' '}
+              <Link href="/dang-nhap" className="text-primary font-semibold hover:underline">
+                đăng nhập
+              </Link>{' '}
+              để xem toàn bộ lịch sử đơn của bạn).
+            </>
+          )}
         </p>
       </div>
 
-      {/* Search Form */}
+      {/* Guest 2-Factor Lookup Form */}
       <form
         onSubmit={handleSubmit}
-        className="max-w-2xl mx-auto p-3 rounded-3xl bg-card border border-border shadow-sm flex flex-col sm:flex-row gap-2.5"
+        className="max-w-3xl mx-auto p-3 rounded-3xl bg-card border border-border shadow-sm grid sm:grid-cols-12 gap-2.5"
       >
-        <div className="relative flex-1">
-          <Search className="h-4 w-4 text-muted-foreground absolute left-4 top-1/2 -translate-y-1/2" />
+        <div className="sm:col-span-5 relative">
+          <Phone className="h-4 w-4 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <input
+            type="tel"
+            value={phoneInput}
+            onChange={(e) => setPhoneInput(e.target.value)}
+            placeholder="Số điện thoại đặt đơn"
+            className="w-full pl-10 pr-3 py-3 rounded-2xl bg-background border border-border text-sm focus:outline-none focus:border-primary"
+          />
+        </div>
+        <div className="sm:col-span-4 relative">
+          <Hash className="h-4 w-4 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Nhập SĐT (VD: 0912345678) hoặc mã NV-..."
-            className="w-full pl-11 pr-4 py-3 rounded-2xl bg-background border border-border text-sm focus:outline-none focus:border-primary"
+            value={codeInput}
+            onChange={(e) => setCodeInput(e.target.value.toUpperCase())}
+            placeholder="Mã đơn (VD: NV-123456)"
+            className="w-full pl-10 pr-3 py-3 rounded-2xl bg-background border border-border text-sm font-mono uppercase focus:outline-none focus:border-primary"
           />
         </div>
         <button
           type="submit"
           disabled={loading}
-          className="px-7 py-3 rounded-2xl bg-primary hover:bg-accent text-primary-foreground text-xs uppercase tracking-[0.18em] font-semibold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 shrink-0"
+          className="sm:col-span-3 px-5 py-3 rounded-2xl bg-primary hover:bg-accent text-primary-foreground text-xs uppercase tracking-[0.16em] font-semibold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
         >
           {loading ? (
             <Loader2 className="h-4 w-4 animate-spin" />
@@ -157,14 +212,14 @@ function LookupContent() {
         </div>
       )}
 
-      {/* Results */}
       {searched && totalFound === 0 && (
         <div className="max-w-2xl mx-auto p-10 rounded-3xl bg-card border border-border text-center space-y-3">
           <div className="font-serif text-2xl font-semibold text-foreground">
-            Không tìm thấy đơn hàng hoặc lịch hẹn nào
+            Không tìm thấy đơn hàng hoặc lịch hẹn phù hợp
           </div>
           <p className="text-sm text-muted-foreground">
-            Vui lòng kiểm tra lại số điện thoại / mã đơn hoặc gọi trực tiếp{' '}
+            Hãy kiểm tra lại đúng Số điện thoại & Mã đơn (NV-... hoặc AT-...),
+            hoặc gọi{' '}
             <a
               href={hotlineHref}
               className="font-semibold text-burgundy hover:underline"
@@ -222,7 +277,6 @@ function LookupContent() {
                   </div>
                 </div>
 
-                {/* Progress Stepper */}
                 {isCancelled ? (
                   <div className="p-3.5 rounded-2xl bg-burgundy/10 border border-burgundy/25 text-xs text-burgundy font-semibold flex items-center gap-2">
                     <XCircle className="h-4 w-4 shrink-0" />
@@ -267,7 +321,6 @@ function LookupContent() {
                   </div>
                 )}
 
-                {/* Items */}
                 <div className="p-4 rounded-2xl bg-secondary/45 space-y-2 text-xs">
                   {ord.items.map((item, i) => (
                     <div key={i} className="flex justify-between gap-2">
@@ -283,13 +336,12 @@ function LookupContent() {
                   ))}
                   {ord.promoCode && (
                     <div className="pt-2 border-t border-border/60 flex justify-between text-emerald-700 font-medium">
-                      <span>Mã giảm giá ({ord.promoCode})</span>
+                      <span>Mã áp dụng ({ord.promoCode})</span>
                       <span>-{formatVND(ord.discountAmount)}</span>
                     </div>
                   )}
                 </div>
 
-                {/* VietQR toggle for unpaid VietQR orders */}
                 {canShowQr && (
                   <div className="space-y-3">
                     <button
@@ -350,9 +402,19 @@ function LookupContent() {
                     )}
                   </div>
                 )}
-                {/* Payment Proof Receipt (view or upload) */}
+
+                {/* Receipt section: full preview for logged-in member; upload or privacy badge for guest */}
                 {!isCancelled &&
-                  (ord.paymentMethod === 'vietqr' || ord.paymentProofUrl) && (
+                  (ord.paymentMethod === 'vietqr' || ord.hasPaymentProof) &&
+                  (ord.hasPaymentProof && !ord.paymentProofUrl ? (
+                    <div className="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-700 font-semibold flex items-center gap-2">
+                      <ShieldCheck className="h-4 w-4 shrink-0" />
+                      <span>
+                        Đã nhận ảnh xác nhận thanh toán cho đơn {ord.code} (ảnh
+                        được ẩn để bảo mật thông tin ngân hàng của bạn).
+                      </span>
+                    </div>
+                  ) : (
                     <PaymentProofUploader
                       orderId={ord.id}
                       orderCode={ord.code}
@@ -361,13 +423,17 @@ function LookupContent() {
                         setOrders((prev) =>
                           prev.map((item) =>
                             item.id === ord.id
-                              ? { ...item, paymentProofUrl: url }
+                              ? {
+                                  ...item,
+                                  paymentProofUrl: url,
+                                  hasPaymentProof: true,
+                                }
                               : item
                           )
                         )
                       }
                     />
-                  )}
+                  ))}
               </div>
             )
           })}
@@ -380,7 +446,7 @@ function LookupContent() {
           <div className="flex items-center gap-2">
             <Ruler className="h-5 w-5 text-primary" />
             <h2 className="font-serif text-2xl font-semibold text-foreground">
-              Lịch Hẹn Atelier May Đo ({bookings.length})
+              Lịch Hẹn & Yêu Cầu Tư Vấn ({bookings.length})
             </h2>
           </div>
 
@@ -432,11 +498,14 @@ function LookupContent() {
                         Ngày hẹn dự kiến: {bk.visitDate}
                       </div>
                     )}
-                    <div className="p-3 rounded-xl bg-secondary/50 text-xs text-muted-foreground">
-                      Số đo: Cao {bk.metrics.height}cm • Ngực {bk.metrics.bust}
-                      cm • Eo {bk.metrics.waist}cm • Mông {bk.metrics.hip}cm
-                      (Size <strong>{bk.metrics.recommendedSize}</strong>)
-                    </div>
+                    {bk.metrics.height > 0 && (
+                      <div className="p-3 rounded-xl bg-secondary/50 text-xs text-muted-foreground">
+                        Số đo: Cao {bk.metrics.height}cm • Ngực{' '}
+                        {bk.metrics.bust}cm • Eo {bk.metrics.waist}cm • Mông{' '}
+                        {bk.metrics.hip}cm (Size{' '}
+                        <strong>{bk.metrics.recommendedSize}</strong>)
+                      </div>
+                    )}
                   </div>
                 </div>
               )
@@ -445,7 +514,6 @@ function LookupContent() {
         </div>
       )}
 
-      {/* Support Footer */}
       <div className="text-center pt-4">
         <a
           href={hotlineHref}

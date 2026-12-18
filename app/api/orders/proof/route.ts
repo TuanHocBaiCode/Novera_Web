@@ -1,6 +1,11 @@
 import fs from 'fs/promises'
 import path from 'path'
 import { NextResponse } from 'next/server'
+import {
+  checkRateLimit,
+  getClientIp,
+  validateImageBuffer,
+} from '@/lib/security'
 import { readSiteContent } from '@/lib/server-content'
 import {
   readOrders,
@@ -12,11 +17,22 @@ import {
   supabaseUploadImage,
 } from '@/lib/supabase-rest'
 
-const ALLOWED_EXTS = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif'])
 const MAX_SIZE_BYTES = 8 * 1024 * 1024 // 8MB
 
 export async function POST(request: Request) {
   try {
+    const ip = getClientIp(request)
+    const rl = checkRateLimit(`proof:${ip}`, 5, 15 * 60 * 1000)
+    if (!rl.allowed) {
+      return NextResponse.json(
+        {
+          error:
+            'Bạn đã tải ảnh quá nhiều lần. Vui lòng thử lại sau ít phút.',
+        },
+        { status: 429 }
+      )
+    }
+
     const formData = await request.formData()
     const orderId = String(formData.get('orderId') || '').trim()
     const orderCode = String(formData.get('orderCode') || '').trim()
@@ -48,19 +64,18 @@ export async function POST(request: Request) {
       )
     }
 
-    const origExt = path.extname(file.name).toLowerCase() || '.jpg'
-    const ext = ALLOWED_EXTS.has(origExt) ? origExt : '.jpg'
-    const safeCode = orderCode.replace(/[^a-zA-Z0-9_-]/g, '')
-    const fileName = `bill-${safeCode}-${Date.now()}${ext}`
     const buffer = Buffer.from(await file.arrayBuffer())
+    const check = validateImageBuffer(buffer)
+    if (!check.valid) {
+      return NextResponse.json({ error: check.error }, { status: 400 })
+    }
+
+    const safeCode = orderCode.replace(/[^a-zA-Z0-9_-]/g, '')
+    const fileName = `bill-${safeCode}-${Date.now()}${check.ext}`
 
     let url = ''
     if (isSupabaseConfigured()) {
-      url = await supabaseUploadImage(
-        fileName,
-        buffer,
-        file.type || 'image/jpeg'
-      )
+      url = await supabaseUploadImage(fileName, buffer, check.contentType)
     } else {
       const uploadDir = path.join(process.cwd(), 'public', 'uploads')
       await fs.mkdir(uploadDir, { recursive: true })

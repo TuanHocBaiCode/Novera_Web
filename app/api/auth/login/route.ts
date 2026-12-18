@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { checkRateLimit, getClientIp } from '@/lib/security'
 import {
   createAdminSession,
   createUserSession,
@@ -10,6 +11,7 @@ import {
 
 export async function POST(request: Request) {
   try {
+    const ip = getClientIp(request)
     const body = await request.json()
     const identifier = String(body?.identifier || body?.username || '').trim()
     const password = String(body?.password || '')
@@ -18,6 +20,21 @@ export async function POST(request: Request) {
       return NextResponse.json(
         { error: 'Vui lòng nhập tài khoản (SĐT/Email) và mật khẩu.' },
         { status: 400 }
+      )
+    }
+
+    // Rate limit: max 5 login attempts per 15 minutes per IP + identifier
+    const rl = checkRateLimit(
+      `login:${ip}:${identifier.toLowerCase()}`,
+      5,
+      15 * 60 * 1000
+    )
+    if (!rl.allowed) {
+      return NextResponse.json(
+        {
+          error: `Bạn đã thử đăng nhập quá nhiều lần. Vui lòng thử lại sau ${Math.ceil(rl.retryAfterSec / 60)} phút.`,
+        },
+        { status: 429 }
       )
     }
 

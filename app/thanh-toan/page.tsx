@@ -285,7 +285,7 @@ export default function CheckoutPage() {
 
             <div className="flex flex-wrap justify-center gap-3">
               <Link
-                href={`/tra-cuu?q=${encodeURIComponent(completedOrder.phone)}`}
+                href={`/tra-cuu?phone=${encodeURIComponent(completedOrder.phone)}&code=${encodeURIComponent(completedOrder.code)}`}
                 className="inline-block px-7 py-3 rounded-full border border-primary/50 bg-card hover:bg-secondary text-foreground text-xs uppercase tracking-widest font-semibold"
               >
                 Tra cứu trạng thái đơn
